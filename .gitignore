@@ -1,0 +1,54 @@
+# 大型数据
+/data/
+
+# 训练与推理输出
+/results/
+/log/
+/qualitative_surface_compare/
+/qualitative_surface_compare_check0440/
+/qualitative_surface_compare_top8_az100_fixed_colors/
+
+# 大型交付物和图包
+/fig1_total_pack/
+/fig1_total_pack.zip
+/toothfairy3_hbc_final_submission/
+/toothfairy3_hbc_final_submission.zip
+
+# 日志
+*.log
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+
+# 本地环境和密钥
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# 模型和医学影像，除非明确决定放入 Git LFS
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.nii
+*.nii.gz
+
+# Legacy/local development files
+codes_old/
+nohup.out
+
+# Generated archives and logs
+AMOS_CT_HBC_MedOtter_final_patch.zip
+codes_with_AMOS_CT.zip
+nohup.out

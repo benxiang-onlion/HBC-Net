@@ -1,0 +1,43 @@
+task_name: MSD_Task03_Liver_HBC_v2
+background_label: 0
+ignore_label: -1
+root_node_id: 0
+
+# MSD Task03 Liver raw labels:
+#   0 = background
+#   1 = liver
+#   2 = liver tumor
+# HBC coding:
+#   node0 liver_root covers [1,2]
+#   node1 liver_tumor covers [2]
+# Thus tumor is a child node of liver_root.
+nodes:
+  - node_id: 0
+    parent_id: null
+    children: [1]
+    node_name: liver_root
+    level: 0
+    path: [0]
+    source_labels: [1, 2]
+    embedding_id: 0
+
+  - node_id: 1
+    parent_id: 0
+    children: []
+    node_name: liver_tumor
+    level: 1
+    path: [0, 1]
+    source_labels: [2]
+    embedding_id: 1
+
+label_to_path:
+  0: []
+  1: [0]
+  2: [0, 1]
+
+reconstruction:
+  strategy: deepest_first
+  class_priority: [2, 1]
+  class_from_path:
+    "0": 1
+    "0,1": 2

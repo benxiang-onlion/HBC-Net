@@ -1,0 +1,133 @@
+{
+  "task_name": "AMOS2022_Task1_CT_HBC_Semantic9_144_GrayInner",
+  "dataset_id": 218,
+  "dataset_name": "Dataset218_AMOS2022_postChallenge_task1",
+  "background_label": 0,
+  "ignore_label": -1,
+  "num_total_bits": 9,
+  "num_node_bits": 8,
+  "num_group_bits": 4,
+  "num_inner_bits": 4,
+  "group_encoding": "binary",
+  "inner_encoding": "gray",
+  "group_names": {
+    "0": "solid_parenchymal_and_retroperitoneal_organs",
+    "1": "gastrointestinal_and_biliary_organs",
+    "2": "major_abdominal_vessels",
+    "3": "pelvic_organs",
+    "4": "reserved",
+    "5": "reserved",
+    "6": "reserved",
+    "7": "reserved",
+    "8": "reserved",
+    "9": "reserved",
+    "10": "reserved",
+    "11": "reserved",
+    "12": "reserved",
+    "13": "reserved",
+    "14": "reserved",
+    "15": "reserved"
+  },
+  "group_descriptions": {
+    "0": "Spleen, bilateral kidneys, liver, pancreas, and bilateral adrenal glands",
+    "1": "Gallbladder, esophagus, stomach, and duodenum",
+    "2": "Aorta and inferior vena cava (postcava)",
+    "3": "Urinary bladder and sex-specific prostate/uterus label",
+    "4": "Reserved group",
+    "5": "Reserved group",
+    "6": "Reserved group",
+    "7": "Reserved group",
+    "8": "Reserved group",
+    "9": "Reserved group",
+    "10": "Reserved group",
+    "11": "Reserved group",
+    "12": "Reserved group",
+    "13": "Reserved group",
+    "14": "Reserved group",
+    "15": "Reserved group"
+  },
+  "label_codes": {
+    "0": {
+      "group": 0,
+      "inner": 0,
+      "name": "background"
+    },
+    "1": {
+      "group": 0,
+      "inner": 0,
+      "name": "spleen"
+    },
+    "2": {
+      "group": 0,
+      "inner": 1,
+      "name": "kidney_right"
+    },
+    "3": {
+      "group": 0,
+      "inner": 2,
+      "name": "kidney_left"
+    },
+    "4": {
+      "group": 1,
+      "inner": 0,
+      "name": "gallbladder"
+    },
+    "5": {
+      "group": 1,
+      "inner": 1,
+      "name": "esophagus"
+    },
+    "6": {
+      "group": 0,
+      "inner": 3,
+      "name": "liver"
+    },
+    "7": {
+      "group": 1,
+      "inner": 2,
+      "name": "stomach"
+    },
+    "8": {
+      "group": 2,
+      "inner": 0,
+      "name": "aorta"
+    },
+    "9": {
+      "group": 2,
+      "inner": 1,
+      "name": "inferior_vena_cava",
+      "source_name": "postcava"
+    },
+    "10": {
+      "group": 0,
+      "inner": 4,
+      "name": "pancreas"
+    },
+    "11": {
+      "group": 0,
+      "inner": 5,
+      "name": "adrenal_gland_right"
+    },
+    "12": {
+      "group": 0,
+      "inner": 6,
+      "name": "adrenal_gland_left"
+    },
+    "13": {
+      "group": 1,
+      "inner": 3,
+      "name": "duodenum"
+    },
+    "14": {
+      "group": 3,
+      "inner": 0,
+      "name": "urinary_bladder"
+    },
+    "15": {
+      "group": 3,
+      "inner": 1,
+      "name": "prostate_or_uterus",
+      "source_name": "prostate/uterus"
+    }
+  }
+}

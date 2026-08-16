@@ -1,0 +1,31 @@
+name: hbc-umamba
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip>=23
+  - numpy>=1.24,<2.0
+  - scipy>=1.10
+  - scikit-image>=0.21
+  - pandas>=2.0
+  - matplotlib>=3.7
+  - tqdm>=4.66
+  - pyyaml>=6.0
+  - tensorboard>=2.14
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu118
+      - torch==2.0.1+cu118
+      - torchvision==0.15.2+cu118
+      - monai>=1.3.0
+      - nibabel>=5.2.0
+      - SimpleITK>=2.3.1
+      - nnunetv2>=2.4.2
+      - batchgenerators>=0.25
+      - acvl-utils>=0.2
+      - einops>=0.7.0
+      - causal-conv1d>=1.2.0
+      - mamba-ssm>=1.2.0
+      - rich>=13.7

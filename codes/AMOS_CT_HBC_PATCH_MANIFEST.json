@@ -1,0 +1,129 @@
+{
+  "package_name": "AMOS_CT_HBC_patch",
+  "generated_at_utc": "2026-08-13T06:15:00Z",
+  "source_archive": "codes(1).zip",
+  "copy_target": "codes/",
+  "dataset": {
+    "id": 218,
+    "name": "Dataset218_AMOS2022_postChallenge_task1",
+    "modality": "CT",
+    "labels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "foreground_labels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "semantic_code": {
+    "total_bits": 9,
+    "layout": "1+4+4",
+    "group_encoding": "binary",
+    "inner_encoding": "gray",
+    "active_groups": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "trainer": "nnUNetTrainerHBCSem9AMOS",
+  "plans_identifier": "nnUNetPlansHBCSem9AMOS",
+  "files": [
+    {
+      "path": "configs/label_tree_amos2022_task1_hbc.yaml",
+      "action": "add",
+      "size_bytes": 5106,
+      "sha256": "2f5639c220abe6766cf722b3b8db88f8281f7b786d91403d6b1b7d8b2874455d"
+    },
+    {
+      "path": "configs/amos2022_task1_semantic9_144_gray_codebook.json",
+      "action": "add",
+      "size_bytes": 2833,
+      "sha256": "e4a0578e16fd3fc194673e99abf909a40b25d370644638cebde834fc89d7adf0"
+    },
+    {
+      "path": "U-Mamba/umamba/nnunetv2/training/nnUNetTrainer/nnUNetTrainerHBCSem9AMOS.py",
+      "action": "add",
+      "size_bytes": 6503,
+      "sha256": "2f4d7505807e83c64cad71c6e3808cae4bd724d6cb1920ba4e83ced39932ac1d"
+    },
+    {
+      "path": "scripts/run_hbc_sem9_amos_full_test_pipeline.py",
+      "action": "add",
+      "size_bytes": 16988,
+      "sha256": "831a93e720ac43ab34ea3e724937a59c6f976e682821cea4b16c68a51fbeaf7f"
+    },
+    {
+      "path": "scripts/hbc_sem9_evaluate_decoded_amos.py",
+      "action": "add",
+      "size_bytes": 27061,
+      "sha256": "9565414b69b4a0b41d1472eda22f77e254b8b4da660a0cb8242d63510f526872"
+    },
+    {
+      "path": "README_AMOS_CT_HBC.md",
+      "action": "add",
+      "size_bytes": 7650,
+      "sha256": "bb237dc36a083e5f8fdb5bdcf4f37b802f4b40a247bc8279b41f2e3ed9cf2fc8"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "action": "add",
+      "size_bytes": 2366,
+      "sha256": "67c09d432c642df54da1cefccf1cfc1821cc49486a4ad8d54ff660a6bc2bb105"
+    },
+    {
+      "path": "scripts/hbc_sem9_test_utils.py",
+      "action": "replace",
+      "size_bytes": 21456,
+      "sha256": "9bb7841d8d0d297a13350ced5d5ab49b53f30f7b20fdfbab1d0f2dd5f383bb22"
+    },
+    {
+      "path": "scripts/hbc_sem9_predict_binary_maps_nnunet.py",
+      "action": "replace",
+      "size_bytes": 53614,
+      "sha256": "989780cc968184a93cd801df059b45d8669e5aaf986c040cb3cdf789e85ea59e"
+    }
+  ],
+  "compatibility_fixes": [
+    "Preserve AMOS numeric case ids in labels, decoded NIfTI files, and Sem9 NPZ files.",
+    "Strip exactly one nnU-Net modality suffix only when discovering raw input images.",
+    "Do not filter amos_0000.nii.gz as though it were a modality-suffixed image."
+  ],
+  "validation": {
+    "python_syntax": "passed",
+    "yaml_json_consistency": "passed",
+    "labels_0_15_roundtrip": "passed",
+    "case_id_regression": "passed",
+    "synthetic_decode_eval_pipeline": "passed",
+    "real_gpu_training_or_checkpoint_inference": "not_run"
+  }
+}

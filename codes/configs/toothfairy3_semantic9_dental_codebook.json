@@ -1,0 +1,419 @@
+{
+  "task_name": "ToothFairy3_HBC_Semantic8",
+  "background_label": 0,
+  "ignore_label": -1,
+  "num_total_bits": 9,
+  "num_node_bits": 8,
+  "num_group_bits": 4,
+  "num_effective_group_bits": 3,
+  "num_inner_bits": 4,
+  "source_num_total_bits": 8,
+  "source_num_group_bits": 3,
+  "source_num_inner_bits": 4,
+  "group_encoding": "binary",
+  "inner_encoding": "binary",
+  "sem8_as_sem9_layout": "root + dummy_group_msb + group3 + inner4",
+  "group_names": {
+    "0": "jawbones",
+    "1": "canals",
+    "2": "sinus_airway",
+    "3": "materials",
+    "4": "upper_teeth",
+    "5": "lower_teeth",
+    "6": "upper_pulp",
+    "7": "lower_pulp"
+  },
+  "group_descriptions": {},
+  "label_codes": {
+    "0": {
+      "group": 0,
+      "inner": 0,
+      "name": "background"
+    },
+    "1": {
+      "group": 0,
+      "inner": 0,
+      "name": "Lower Jawbone"
+    },
+    "2": {
+      "group": 0,
+      "inner": 1,
+      "name": "Upper Jawbone"
+    },
+    "3": {
+      "group": 1,
+      "inner": 0,
+      "name": "Left Inferior Alveolar Canal"
+    },
+    "4": {
+      "group": 1,
+      "inner": 1,
+      "name": "Right Inferior Alveolar Canal"
+    },
+    "5": {
+      "group": 2,
+      "inner": 0,
+      "name": "Left Maxillary Sinus"
+    },
+    "6": {
+      "group": 2,
+      "inner": 1,
+      "name": "Right Maxillary Sinus"
+    },
+    "7": {
+      "group": 2,
+      "inner": 2,
+      "name": "Pharynx"
+    },
+    "8": {
+      "group": 3,
+      "inner": 0,
+      "name": "Bridge"
+    },
+    "9": {
+      "group": 3,
+      "inner": 1,
+      "name": "Crown"
+    },
+    "10": {
+      "group": 3,
+      "inner": 2,
+      "name": "Implant"
+    },
+    "11": {
+      "group": 4,
+      "inner": 0,
+      "name": "upper_tooth_00"
+    },
+    "12": {
+      "group": 4,
+      "inner": 1,
+      "name": "upper_tooth_01"
+    },
+    "13": {
+      "group": 4,
+      "inner": 2,
+      "name": "upper_tooth_02"
+    },
+    "14": {
+      "group": 4,
+      "inner": 3,
+      "name": "upper_tooth_03"
+    },
+    "15": {
+      "group": 4,
+      "inner": 4,
+      "name": "upper_tooth_04"
+    },
+    "16": {
+      "group": 4,
+      "inner": 5,
+      "name": "upper_tooth_05"
+    },
+    "17": {
+      "group": 4,
+      "inner": 6,
+      "name": "upper_tooth_06"
+    },
+    "18": {
+      "group": 4,
+      "inner": 7,
+      "name": "upper_tooth_07"
+    },
+    "19": {
+      "group": 4,
+      "inner": 8,
+      "name": "upper_tooth_08"
+    },
+    "20": {
+      "group": 4,
+      "inner": 9,
+      "name": "upper_tooth_09"
+    },
+    "21": {
+      "group": 4,
+      "inner": 10,
+      "name": "upper_tooth_10"
+    },
+    "22": {
+      "group": 4,
+      "inner": 11,
+      "name": "upper_tooth_11"
+    },
+    "23": {
+      "group": 4,
+      "inner": 12,
+      "name": "upper_tooth_12"
+    },
+    "24": {
+      "group": 4,
+      "inner": 13,
+      "name": "upper_tooth_13"
+    },
+    "25": {
+      "group": 4,
+      "inner": 14,
+      "name": "upper_tooth_14"
+    },
+    "26": {
+      "group": 4,
+      "inner": 15,
+      "name": "upper_tooth_15"
+    },
+    "27": {
+      "group": 5,
+      "inner": 0,
+      "name": "lower_tooth_00"
+    },
+    "28": {
+      "group": 5,
+      "inner": 1,
+      "name": "lower_tooth_01"
+    },
+    "29": {
+      "group": 5,
+      "inner": 2,
+      "name": "lower_tooth_02"
+    },
+    "30": {
+      "group": 5,
+      "inner": 3,
+      "name": "lower_tooth_03"
+    },
+    "31": {
+      "group": 5,
+      "inner": 4,
+      "name": "lower_tooth_04"
+    },
+    "32": {
+      "group": 5,
+      "inner": 5,
+      "name": "lower_tooth_05"
+    },
+    "33": {
+      "group": 5,
+      "inner": 6,
+      "name": "lower_tooth_06"
+    },
+    "34": {
+      "group": 5,
+      "inner": 7,
+      "name": "lower_tooth_07"
+    },
+    "35": {
+      "group": 5,
+      "inner": 8,
+      "name": "lower_tooth_08"
+    },
+    "36": {
+      "group": 5,
+      "inner": 9,
+      "name": "lower_tooth_09"
+    },
+    "37": {
+      "group": 5,
+      "inner": 10,
+      "name": "lower_tooth_10"
+    },
+    "38": {
+      "group": 5,
+      "inner": 11,
+      "name": "lower_tooth_11"
+    },
+    "39": {
+      "group": 5,
+      "inner": 12,
+      "name": "lower_tooth_12"
+    },
+    "40": {
+      "group": 5,
+      "inner": 13,
+      "name": "lower_tooth_13"
+    },
+    "41": {
+      "group": 5,
+      "inner": 14,
+      "name": "lower_tooth_14"
+    },
+    "42": {
+      "group": 5,
+      "inner": 15,
+      "name": "lower_tooth_15"
+    },
+    "43": {
+      "group": 1,
+      "inner": 2,
+      "name": "Left Mandibular Incisive Canal"
+    },
+    "44": {
+      "group": 1,
+      "inner": 3,
+      "name": "Right Mandibular Incisive Canal"
+    },
+    "45": {
+      "group": 1,
+      "inner": 4,
+      "name": "Lingual Canal"
+    },
+    "46": {
+      "group": 6,
+      "inner": 0,
+      "name": "upper_pulp_00"
+    },
+    "47": {
+      "group": 6,
+      "inner": 1,
+      "name": "upper_pulp_01"
+    },
+    "48": {
+      "group": 6,
+      "inner": 2,
+      "name": "upper_pulp_02"
+    },
+    "49": {
+      "group": 6,
+      "inner": 3,
+      "name": "upper_pulp_03"
+    },
+    "50": {
+      "group": 6,
+      "inner": 4,
+      "name": "upper_pulp_04"
+    },
+    "51": {
+      "group": 6,
+      "inner": 5,
+      "name": "upper_pulp_05"
+    },
+    "52": {
+      "group": 6,
+      "inner": 6,
+      "name": "upper_pulp_06"
+    },
+    "53": {
+      "group": 6,
+      "inner": 7,
+      "name": "upper_pulp_07"
+    },
+    "54": {
+      "group": 6,
+      "inner": 8,
+      "name": "upper_pulp_08"
+    },
+    "55": {
+      "group": 6,
+      "inner": 9,
+      "name": "upper_pulp_09"
+    },
+    "56": {
+      "group": 6,
+      "inner": 10,
+      "name": "upper_pulp_10"
+    },
+    "57": {
+      "group": 6,
+      "inner": 11,
+      "name": "upper_pulp_11"
+    },
+    "58": {
+      "group": 6,
+      "inner": 12,
+      "name": "upper_pulp_12"
+    },
+    "59": {
+      "group": 6,
+      "inner": 13,
+      "name": "upper_pulp_13"
+    },
+    "60": {
+      "group": 6,
+      "inner": 14,
+      "name": "upper_pulp_14"
+    },
+    "61": {
+      "group": 6,
+      "inner": 15,
+      "name": "upper_pulp_15"
+    },
+    "62": {
+      "group": 7,
+      "inner": 0,
+      "name": "lower_pulp_00"
+    },
+    "63": {
+      "group": 7,
+      "inner": 1,
+      "name": "lower_pulp_01"
+    },
+    "64": {
+      "group": 7,
+      "inner": 2,
+      "name": "lower_pulp_02"
+    },
+    "65": {
+      "group": 7,
+      "inner": 3,
+      "name": "lower_pulp_03"
+    },
+    "66": {
+      "group": 7,
+      "inner": 4,
+      "name": "lower_pulp_04"
+    },
+    "67": {
+      "group": 7,
+      "inner": 5,
+      "name": "lower_pulp_05"
+    },
+    "68": {
+      "group": 7,
+      "inner": 6,
+      "name": "lower_pulp_06"
+    },
+    "69": {
+      "group": 7,
+      "inner": 7,
+      "name": "lower_pulp_07"
+    },
+    "70": {
+      "group": 7,
+      "inner": 8,
+      "name": "lower_pulp_08"
+    },
+    "71": {
+      "group": 7,
+      "inner": 9,
+      "name": "lower_pulp_09"
+    },
+    "72": {
+      "group": 7,
+      "inner": 10,
+      "name": "lower_pulp_10"
+    },
+    "73": {
+      "group": 7,
+      "inner": 11,
+      "name": "lower_pulp_11"
+    },
+    "74": {
+      "group": 7,
+      "inner": 12,
+      "name": "lower_pulp_12"
+    },
+    "75": {
+      "group": 7,
+      "inner": 13,
+      "name": "lower_pulp_13"
+    },
+    "76": {
+      "group": 7,
+      "inner": 14,
+      "name": "lower_pulp_14"
+    },
+    "77": {
+      "group": 7,
+      "inner": 15,
+      "name": "lower_pulp_15"
+    }
+  }
+}

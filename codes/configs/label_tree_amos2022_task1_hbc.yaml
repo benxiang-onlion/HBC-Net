@@ -1,0 +1,416 @@
+task_name: AMOS2022_Task1_CT_HBC
+dataset_id: 218
+dataset_name: Dataset218_AMOS2022_postChallenge_task1
+background_label: 0
+ignore_label: -1
+root_node_id: 0
+semantic9_codebook: configs/amos2022_task1_semantic9_144_gray_codebook.json
+nodes:
+- node_id: 0
+  parent_id: null
+  children:
+  - 1
+  - 9
+  - 14
+  - 17
+  node_name: foreground
+  level: 0
+  path:
+  - 0
+  source_labels:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  embedding_id: 0
+- node_id: 1
+  parent_id: 0
+  children:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  node_name: solid_parenchymal_and_retroperitoneal_organs
+  level: 1
+  path:
+  - 0
+  - 1
+  source_labels:
+  - 1
+  - 2
+  - 3
+  - 6
+  - 10
+  - 11
+  - 12
+  embedding_id: 1
+  semantic9_group_id: 0
+- node_id: 2
+  parent_id: 1
+  children: []
+  node_name: spleen
+  level: 2
+  path:
+  - 0
+  - 1
+  - 2
+  source_labels:
+  - 1
+  embedding_id: 2
+  semantic9_group_id: 0
+  semantic9_inner_id: 0
+- node_id: 3
+  parent_id: 1
+  children: []
+  node_name: kidney_right
+  level: 2
+  path:
+  - 0
+  - 1
+  - 3
+  source_labels:
+  - 2
+  embedding_id: 3
+  semantic9_group_id: 0
+  semantic9_inner_id: 1
+- node_id: 4
+  parent_id: 1
+  children: []
+  node_name: kidney_left
+  level: 2
+  path:
+  - 0
+  - 1
+  - 4
+  source_labels:
+  - 3
+  embedding_id: 4
+  semantic9_group_id: 0
+  semantic9_inner_id: 2
+- node_id: 5
+  parent_id: 1
+  children: []
+  node_name: liver
+  level: 2
+  path:
+  - 0
+  - 1
+  - 5
+  source_labels:
+  - 6
+  embedding_id: 5
+  semantic9_group_id: 0
+  semantic9_inner_id: 3
+- node_id: 6
+  parent_id: 1
+  children: []
+  node_name: pancreas
+  level: 2
+  path:
+  - 0
+  - 1
+  - 6
+  source_labels:
+  - 10
+  embedding_id: 6
+  semantic9_group_id: 0
+  semantic9_inner_id: 4
+- node_id: 7
+  parent_id: 1
+  children: []
+  node_name: adrenal_gland_right
+  level: 2
+  path:
+  - 0
+  - 1
+  - 7
+  source_labels:
+  - 11
+  embedding_id: 7
+  semantic9_group_id: 0
+  semantic9_inner_id: 5
+- node_id: 8
+  parent_id: 1
+  children: []
+  node_name: adrenal_gland_left
+  level: 2
+  path:
+  - 0
+  - 1
+  - 8
+  source_labels:
+  - 12
+  embedding_id: 8
+  semantic9_group_id: 0
+  semantic9_inner_id: 6
+- node_id: 9
+  parent_id: 0
+  children:
+  - 10
+  - 11
+  - 12
+  - 13
+  node_name: gastrointestinal_and_biliary_organs
+  level: 1
+  path:
+  - 0
+  - 9
+  source_labels:
+  - 4
+  - 5
+  - 7
+  - 13
+  embedding_id: 9
+  semantic9_group_id: 1
+- node_id: 10
+  parent_id: 9
+  children: []
+  node_name: gallbladder
+  level: 2
+  path:
+  - 0
+  - 9
+  - 10
+  source_labels:
+  - 4
+  embedding_id: 10
+  semantic9_group_id: 1
+  semantic9_inner_id: 0
+- node_id: 11
+  parent_id: 9
+  children: []
+  node_name: esophagus
+  level: 2
+  path:
+  - 0
+  - 9
+  - 11
+  source_labels:
+  - 5
+  embedding_id: 11
+  semantic9_group_id: 1
+  semantic9_inner_id: 1
+- node_id: 12
+  parent_id: 9
+  children: []
+  node_name: stomach
+  level: 2
+  path:
+  - 0
+  - 9
+  - 12
+  source_labels:
+  - 7
+  embedding_id: 12
+  semantic9_group_id: 1
+  semantic9_inner_id: 2
+- node_id: 13
+  parent_id: 9
+  children: []
+  node_name: duodenum
+  level: 2
+  path:
+  - 0
+  - 9
+  - 13
+  source_labels:
+  - 13
+  embedding_id: 13
+  semantic9_group_id: 1
+  semantic9_inner_id: 3
+- node_id: 14
+  parent_id: 0
+  children:
+  - 15
+  - 16
+  node_name: major_abdominal_vessels
+  level: 1
+  path:
+  - 0
+  - 14
+  source_labels:
+  - 8
+  - 9
+  embedding_id: 14
+  semantic9_group_id: 2
+- node_id: 15
+  parent_id: 14
+  children: []
+  node_name: aorta
+  level: 2
+  path:
+  - 0
+  - 14
+  - 15
+  source_labels:
+  - 8
+  embedding_id: 15
+  semantic9_group_id: 2
+  semantic9_inner_id: 0
+- node_id: 16
+  parent_id: 14
+  children: []
+  node_name: inferior_vena_cava
+  level: 2
+  path:
+  - 0
+  - 14
+  - 16
+  source_labels:
+  - 9
+  embedding_id: 16
+  semantic9_group_id: 2
+  semantic9_inner_id: 1
+- node_id: 17
+  parent_id: 0
+  children:
+  - 18
+  - 19
+  node_name: pelvic_organs
+  level: 1
+  path:
+  - 0
+  - 17
+  source_labels:
+  - 14
+  - 15
+  embedding_id: 17
+  semantic9_group_id: 3
+- node_id: 18
+  parent_id: 17
+  children: []
+  node_name: urinary_bladder
+  level: 2
+  path:
+  - 0
+  - 17
+  - 18
+  source_labels:
+  - 14
+  embedding_id: 18
+  semantic9_group_id: 3
+  semantic9_inner_id: 0
+- node_id: 19
+  parent_id: 17
+  children: []
+  node_name: prostate_or_uterus
+  level: 2
+  path:
+  - 0
+  - 17
+  - 19
+  source_labels:
+  - 15
+  embedding_id: 19
+  semantic9_group_id: 3
+  semantic9_inner_id: 1
+label_to_path:
+  0: []
+  1:
+  - 0
+  - 1
+  - 2
+  2:
+  - 0
+  - 1
+  - 3
+  3:
+  - 0
+  - 1
+  - 4
+  6:
+  - 0
+  - 1
+  - 5
+  10:
+  - 0
+  - 1
+  - 6
+  11:
+  - 0
+  - 1
+  - 7
+  12:
+  - 0
+  - 1
+  - 8
+  4:
+  - 0
+  - 9
+  - 10
+  5:
+  - 0
+  - 9
+  - 11
+  7:
+  - 0
+  - 9
+  - 12
+  13:
+  - 0
+  - 9
+  - 13
+  8:
+  - 0
+  - 14
+  - 15
+  9:
+  - 0
+  - 14
+  - 16
+  14:
+  - 0
+  - 17
+  - 18
+  15:
+  - 0
+  - 17
+  - 19
+reconstruction:
+  strategy: deepest_first
+  class_priority:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  class_from_path:
+    0,1,2: 1
+    0,1,3: 2
+    0,1,4: 3
+    0,1,5: 6
+    0,1,6: 10
+    0,1,7: 11
+    0,1,8: 12
+    0,9,10: 4
+    0,9,11: 5
+    0,9,12: 7
+    0,9,13: 13
+    0,14,15: 8
+    0,14,16: 9
+    0,17,18: 14
+    0,17,19: 15
