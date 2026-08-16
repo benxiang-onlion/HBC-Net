@@ -1,0 +1,34 @@
+schema_version: "1.0"
+operation: class_wise_connected_component_filter
+applied_after: semantic_reconstruction
+connectivity: 26
+fallback: retain_one_deterministic_largest_component_if_none_reaches_threshold
+threshold_formula: floor(max(minimum, min(maximum, fraction_of_largest * largest_component_size)))
+rules:
+  Organs:
+    minimum: 100
+    maximum: 3000
+    fraction_of_largest: 0.001
+  Vessels:
+    minimum: 10
+    maximum: 300
+    fraction_of_largest: 0.003
+  Vertebrae:
+    minimum: 20
+    maximum: 500
+    fraction_of_largest: 0.003
+  Ribs:
+    minimum: 10
+    maximum: 200
+    fraction_of_largest: 0.005
+  Muscles:
+    minimum: 50
+    maximum: 1000
+    fraction_of_largest: 0.002
+  Other:
+    minimum: 10
+    maximum: 200
+    fraction_of_largest: 0.005
+label_category_mapping:
+  path: totalseg117_component_categories.csv
+  verification_status: AUTHOR_VERIFY_AGAINST_EXECUTED_DECODER

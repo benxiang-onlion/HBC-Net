@@ -1,0 +1,16 @@
+name: hbcnet
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=1.24
+  - scipy>=1.10
+  - pyyaml>=6.0
+  - nibabel>=5.2
+  - pytorch>=2.1
+  - pip
+  - pip:
+      - pytest>=8.0
+      - ruff>=0.6
+      - build>=1.2

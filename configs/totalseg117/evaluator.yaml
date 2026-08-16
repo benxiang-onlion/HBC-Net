@@ -1,0 +1,10 @@
+schema_version: "1.0"
+metric: Dice
+foreground_class_ids: [1, 117]
+case_inclusion: reference_present_for_each_class
+class_score: arithmetic_mean_over_contributing_cases
+overall_score: unweighted_arithmetic_mean_over_117_class_scores
+surface_metric: not_reported
+absent_reference_false_positive_burden: not_quantified
+statistical_inference: none_single_run
+reporting_categories_file: artifacts/postprocessing/totalseg117_component_categories.csv

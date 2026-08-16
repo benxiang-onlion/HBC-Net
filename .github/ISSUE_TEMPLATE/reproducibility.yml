@@ -1,0 +1,33 @@
+name: Reproducibility record issue
+description: Report a missing or inconsistent experiment artifact
+title: "[Reproducibility]: "
+labels: [reproducibility]
+body:
+  - type: dropdown
+    id: artifact
+    attributes:
+      label: Artifact type
+      options:
+        - Source commit
+        - Split or plan
+        - Codebook
+        - Training configuration
+        - Checkpoint
+        - Decoding configuration
+        - Prediction manifest
+        - Evaluator
+        - Categorical baseline
+        - AMOS22 record
+    validations:
+      required: true
+  - type: textarea
+    id: inconsistency
+    attributes:
+      label: Observed inconsistency
+      description: Include paths and SHA-256 values, not private data.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction

@@ -1,0 +1,31 @@
+schema_version: "1.0"
+experiment_id: amos22_ct_hbc_net
+status: INCOMPLETE_AUTHOR_RECORD
+known_from_manuscript:
+  dataset: AMOS22 CT-only
+  foreground_organs: 15
+  official_partition:
+    train: 200
+    validation: 100
+    hidden_test: 200
+  official_server_aggregate:
+    mDice_percent: 92.13
+    mNSD_percent: 83.67
+required_before_reproducibility_claim:
+  ordered_group_leaf_taxonomy: AUTHOR_REQUIRED
+  num_groups: AUTHOR_REQUIRED
+  max_group_size: AUTHOR_REQUIRED
+  code_width: AUTHOR_REQUIRED
+  codebook_csv: AUTHOR_REQUIRED
+  codebook_sha256: AUTHOR_REQUIRED
+  preprocessing_spacing_patch_batch: AUTHOR_REQUIRED
+  optimizer_schedule_seed: AUTHOR_REQUIRED
+  checkpoint_rule_and_sha256: AUTHOR_REQUIRED
+  single_model_or_ensemble: AUTHOR_REQUIRED
+  external_data_or_pretraining: AUTHOR_REQUIRED
+  test_time_augmentation: AUTHOR_REQUIRED
+  official_submission_id: AUTHOR_REQUIRED
+  official_submission_date: AUTHOR_REQUIRED
+  per_organ_results: AUTHOR_REQUIRED
+  prediction_artifacts: AUTHOR_REQUIRED
+claim_boundary: Supplementary cross-dataset aggregate evidence only until this record is completed.

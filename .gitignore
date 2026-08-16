@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Medical images and large experiment artifacts
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+*.npz
+*.pth
+*.pt
+*.ckpt
+artifacts/checkpoints/*
+!artifacts/checkpoints/README.md
+artifacts/predictions/
+artifacts/results/private/
+
+# nnU-Net data roots
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/
+
+# Logs
+*.log
+logs/
+runs/
+wandb/
+
+# LaTeX build products
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.spl

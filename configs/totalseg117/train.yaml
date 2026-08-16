@@ -1,0 +1,113 @@
+schema_version: "1.0"
+experiment_id: totalseg117_hbc_semantic9_ordinary_binary
+status: manuscript_aligned_configuration
+
+dataset:
+  name: TotalSegmentator-v2
+  foreground_labels: 117
+  cases:
+    train: 1082
+    validation: 57
+    held_out_test: 89
+  split_file: AUTHOR_REQUIRED/artifacts/splits/fold0.json
+  split_sha256: AUTHOR_REQUIRED
+
+preprocessing:
+  framework: nnU-Net-v2
+  configuration: 3d_fullres
+  target_spacing_mm: [1.5, 1.5, 1.5]
+  ct_normalization:
+    foreground_mean_hu: -104.44
+    foreground_std_hu: 505.35
+    percentile_0_5_hu: -1003
+    percentile_99_5_hu: 1546
+  patch_size: [128, 160, 160]
+  batch_size: 2
+  deep_supervision: false
+  left_right_mirroring: false
+  plan_file: AUTHOR_REQUIRED/artifacts/plans/nnUNetPlans.json
+  plan_sha256: AUTHOR_REQUIRED
+
+model:
+  name: HBC-Net
+  encoder:
+    family: U-Mamba
+    scales: 6
+    exact_source_commit: AUTHOR_REQUIRED
+    note: The repository implements the HBC-specific interface; bind the executed U-Mamba/nnU-Net source in the run manifest.
+  output:
+    foreground_bits: 1
+    group_bits: 4
+    leaf_bits: 4
+    total_bits: 9
+  codebook:
+    encoding: ordinary_binary_msb_first
+    csv: artifacts/codebooks/hbc_codebook_totalseg117_binary.csv
+    json: artifacts/codebooks/totalseg117_semantic9_ordinary_codebook.json
+    canonical_csv_sha256: 24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f
+  modulation:
+    residual_scale: 0.1
+    interpolation: trilinear
+    align_corners: false
+    gate_activation: sigmoid
+    affine_activation: tanh
+    normalization: affine_instance_norm_3d
+    detach_coarse_probabilities: false
+
+loss:
+  branch_objective: masked_soft_dice_plus_bce_with_logits
+  equal_bit_weighting: true
+  positive_class_weight: null
+  bce_denominator_floor: 1.0e-8
+  dice_smooth: 1.0e-5
+  foreground_mask: y_not_equal_ignore_label
+  group_leaf_mask: y_greater_than_zero
+  foreground_free_group_leaf_loss: 0.0
+
+optimization:
+  optimizer: AdamW
+  weight_decay: 3.0e-5
+  gradient_clip_norm: 5.0
+  optimizer_rebuilt_at_stage_boundaries: true
+  optimizer_moments_reset_at_stage_boundaries: true
+  total_epochs: 1000
+  train_iterations_per_epoch: 100
+  validation_iterations_per_epoch: 10
+  stages:
+    - name: foreground
+      epochs: [1, 10]
+      learning_rate: 3.0e-4
+      active_branches: [foreground]
+      trainable: [encoder, foreground_decoder, foreground_head]
+    - name: group
+      epochs: [11, 40]
+      learning_rate: 2.0e-4
+      active_branches: [foreground, group]
+      trainable: [encoder, foreground_decoder, foreground_head, group_modulations, group_decoder, group_head]
+    - name: leaf
+      epochs: [41, 50]
+      learning_rate: 1.0e-4
+      active_branches: [foreground, group, leaf]
+      trainable: all
+    - name: joint
+      epochs: [51, 1000]
+      learning_rate: 5.0e-5
+      active_branches: [foreground, group, leaf]
+      trainable: all
+  required_environment:
+    HBC_PROGRESSIVE_TRAINING: "1"
+    HBC_PROGRESSIVE_SCHEDULE: "root:10:3e-4;group:40:2e-4;inner:50:1e-4;joint:1000:5e-5"
+
+validation:
+  semantic_decoding: false
+  monitored_space: binary_bits
+  probability_to_bit:
+    comparator: gt
+    threshold: 0.5
+
+checkpoint:
+  save_every_epochs: 25
+  test_selection_rule: prespecified_final_epoch
+  test_epoch: 1000
+  filename: checkpoint_final.pth
+  sha256: AUTHOR_REQUIRED

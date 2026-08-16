@@ -1,0 +1,25 @@
+name: Codebook integrity
+
+on:
+  push:
+    paths:
+      - "artifacts/codebooks/**"
+      - "src/hbcnet/codebook.py"
+      - "scripts/verify_codebook.py"
+      - ".github/workflows/codebook-integrity.yml"
+  pull_request:
+    paths:
+      - "artifacts/codebooks/**"
+      - "src/hbcnet/codebook.py"
+      - "scripts/verify_codebook.py"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - run: PYTHONPATH=src python scripts/verify_codebook.py

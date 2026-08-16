@@ -1,0 +1,571 @@
+% Editorially corrected working manuscript for Neurocomputing.
+% This source does not invent experiments or execution metadata that were absent
+% from the author-supplied files. Ordinary binary is the sole normative HBC
+% encoding used in the manuscript and TotalSegmentator-v2 supplement.
+%
+% SUBMISSION-BLOCKING AUTHOR CHECKS:
+% (1) Archive one execution tuple for every reported result: source commit,
+%     split/plan checksums, environment overrides, codebook checksum, checkpoint
+%     checksum, inference command, decode_config.json, and unrounded predictions.
+% (2) Verify that all TotalSegmentator-v2 tables were generated with the ordinary-
+%     binary codebook whose canonical CSV SHA-256 is stated in the manuscript.
+%     All public repository defaults must resolve to the normative ordinary-binary artifacts.
+% (3) Verify that the declared progressive schedule was supplied explicitly at
+%     run time; it differs from the current public trainer default.
+% (4) Keep checkpoint_final.pth/epoch-1000 wording and decoded connected-component
+%     filtering only if the archived run record proves both were used for the
+%     predictions underlying the tables.
+% (5) Before AMOS22 is used as publication evidence, add its exact taxonomy,
+%     code width/hash, preprocessing, optimization, checkpoint rule, ensemble/
+%     pretraining/TTA declarations, official submission ID/date, and artifacts.
+% (6) Add the verified funding statement and the role, if any, of the company
+%     affiliation; do not leave these points only in submission metadata.
+% (7) Archive the exact categorical-reference trainer, loss definition, parameter
+%     count, checkpoint checksum, prediction manifest, and semantic evaluator.
+\documentclass[review,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,tabularx,multirow,makecell,array}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage{lineno}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\journal{Neurocomputing}
+\captionsetup{font=small,labelfont=bf}
+\setlist[itemize]{leftmargin=1.45em}
+\setlist[enumerate]{leftmargin=1.65em}
+\sisetup{detect-all}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbb{I}}
+\newcommand{\concat}{\mathbin{\|}}
+\newcommand{\Vplus}{\mathcal{V}^{+}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\resize}{\mathcal{R}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation}
+
+\author[aff1,aff2]{Benxiang Jiang\fnref{equal}}
+\author[aff1]{Haoyang Liu\fnref{equal}}
+\author[aff1]{Mingyang Bu}
+\author[aff1,aff3]{Yiyang Hu}
+\author[aff2,aff4]{Zequn Zhang}
+\author[aff1]{Yuhan Meng}
+\author[aff1]{Yunyi Cui}
+\author[aff1]{Xu Sun}
+\author[aff1]{Pei Zhao}
+\author[aff1]{Sha Zhao}
+\author[aff1]{Zhe Ma\corref{cor1}}
+\ead{mazhe@hebmu.edu.cn}
+\author[aff1]{Shuang Mei\corref{cor1}}
+\ead{hsqwei@163.com}
+
+\fntext[equal]{These authors contributed equally to this work.}
+\cortext[cor1]{Corresponding authors.}
+\address[aff1]{Department of Preventive Dentistry, Hebei Key Laboratory of Stomatology, Hebei Clinical Research Center for Oral Diseases, School and Hospital of Stomatology, Hebei Medical University, Shijiazhuang, Hebei, China}
+\address[aff2]{Xiong'an Anying Technology, Xiong'an, Hebei, China}
+\address[aff3]{Hong Kong Baptist University, Hong Kong, China}
+\address[aff4]{University of Science and Technology of China, Hefei, Anhui, China}
+
+\begin{abstract}
+Large-label three-dimensional segmentation is typically formulated as voxel-wise categorical prediction, even when labels have an explicit coarse-to-fine organization. We present HBC-Net, a representation--architecture co-design that factorizes each label into foreground membership, semantic-group identity, and within-group identity. An ordinary-binary Hierarchical Binary Codebook converts an ordered root--group--leaf taxonomy into a collision-free fixed-width code, while three hierarchy-aligned decoders exchange coarse-to-fine context through bounded gated-affine modulation. For TotalSegmentator-v2, 117 foreground classes are represented by one foreground, four group, and four leaf bits and optimized with masked Dice--BCE objectives and progressive branch activation. Nine sliding-window logits are thresholded, mapped through a fixed codebook with group-prioritized constrained Hamming repair, reconstructed as a semantic volume with 117 foreground labels, and then subjected to the declared class-wise component filter before evaluation. In a data-, encoder-, training-budget-, checkpoint-convention-, and spatial-inference-controlled comparison, HBC-Net achieved 87.24\% Overall Dice versus 84.23\% for categorical U-Mamba. The 3.01-point difference is a complete-pipeline observation because representation, decoder topology, objective, training activation, semantic decision, and HBC-specific reconstruction/post-processing differ. An author-reported AMOS22-CT official-server submission yielded 92.13\% mDice and 83.67\% mNSD. Because only aggregate server values were supplied, this result is treated as supplementary cross-dataset evidence rather than a reproducible or causal comparison. For TotalSegmentator-v2, nine rather than 118 full-resolution semantic channels correspond to a 92.37\% reduction in raw semantic-tensor storage; no end-to-end efficiency claim is made.
+\end{abstract}
+
+\begin{keyword}
+hierarchy-factorized output learning \sep structured neural prediction \sep binary output representation \sep large-label segmentation \sep abdominal multi-organ segmentation \sep 3D medical image segmentation \sep state-space models
+\end{keyword}
+
+\end{frontmatter}
+\linenumbers
+
+\section{Introduction}
+Three-dimensional medical image segmentation supports quantitative image analysis, surgical planning, and radiotherapy delineation~\cite{cicek2016,milletari2016,nikolov2018}. Whole-body benchmarks require one model to delineate organs, vessels, bones, muscles, and fine-grained repeated anatomy. TotalSegmentator-v2 contains 1,228 CT volumes with 117 foreground structures~\cite{wasserthal2023radiology,wasserthal2023dataset}. AMOS22 provides a complementary abdominal benchmark with 500 CT and 100 MRI volumes, each annotated for 15 organs across heterogeneous acquisition settings~\cite{ji2022amos}.
+
+The challenge is not only the number of labels. Targets differ in size, morphology, prevalence, and spatial context, while their identities often admit a task-defined organization, including organ systems, repeated vertebrae and ribs, bilateral anatomy, and within-system subclasses~\cite{bohlender2023,gao2019,sekuboyina2021,jin2024}. Conventional multiclass segmentation assigns one categorical output coordinate to each class. Shared features can learn inter-class dependencies, but the output representation does not explicitly expose foreground membership, coarse group identity, and within-group identity as separate prediction variables.
+
+Backbone research has improved local and long-range feature extraction through convolutional, Transformer, and state-space architectures~\cite{isensee2021,hatamizadeh2022,tang2022,zhou2023,roy2023,lee2023,ma2024,gu2023}. A complementary question is how a large semantic label space should be represented and coupled to dense decoding. Hierarchical losses, multi-label tree models, and parent-conditioned prediction introduce hierarchy through supervision or output structure~\cite{wang2026,li2022,cheng2026,becker2025}. Error-correcting output codes (ECOC) reduce multiclass prediction to binary decisions~\cite{dietterich1995,allwein2000,hamming1950,escalera2010,pujol2006,passerini2004}, whereas recent low-rank class bases address memory scaling while retaining categorical prediction~\cite{jaubert2026}.
+
+HBC-Net targets a different design point. Given an ordered root--group--leaf taxonomy, the Hierarchical Binary Codebook (HBC) represents each foreground class by one foreground bit, a fixed-width group index, and a fixed-width within-group index. A shared U-Mamba encoder feeds foreground, group, and leaf decoders, and coarse outputs condition finer decoding through bounded gated-affine modulation. The contribution is therefore a representation--decoder interface rather than a new encoder backbone.
+
+Ordinary binary indexing is used only as a deterministic fixed-width realization of the two hierarchy coordinates. It is not presented as an anatomical metric, a permutation-invariant assignment, or an error-correcting code. A global binary identifier could use fewer total bits but would not preserve separate group and leaf coordinates; an ECOC could use more bits to increase codeword separation. HBC instead preserves separately addressable hierarchy coordinates for branch-aligned supervision and decoding.
+
+The contributions are:
+\begin{enumerate}
+  \item a collision-free ordinary-binary root--group--leaf representation with exact valid-code inversion and coordinate-wise fixed-width minimality when separate group and leaf fields are required;
+  \item a three-branch HBC-Net architecture with foreground-to-group-to-leaf gated-affine conditioning;
+  \item a fully specified masked Dice--BCE objective, progressive optimization state, and deterministic semantic reconstruction from nine binary maps to a semantic volume with 117 foreground labels; and
+  \item evaluation on two complementary CT benchmarks: a controlled integrated-system comparison on TotalSegmentator-v2 and an author-reported external server result on AMOS22-CT, with causal and reproducibility claims restricted to the evidence available from each protocol.
+\end{enumerate}
+
+\section{Related work}
+\subsection{Backbones for volumetric segmentation}
+Encoder--decoder networks with multiscale skip connections remain a dominant volumetric segmentation paradigm~\cite{cicek2016,milletari2016,isensee2021,ronneberger2015}. UNETR, Swin UNETR, and nnFormer emphasize long-range interaction~\cite{hatamizadeh2022,tang2022,zhou2023}; MedNeXt and 3D UX-Net explore modern convolutional designs~\cite{roy2023,lee2023}; and U-Mamba combines convolutional local modeling with selective state-space sequence modeling~\cite{ma2024,gu2023}. HBC-Net retains a U-Mamba encoder and changes the semantic output and decoding interface.
+
+\subsection{Hierarchical label modeling and output coding}
+Coarse-to-fine segmentation can use staged localization, cropping, or refinement~\cite{lee2021rap,christ2016,roth2018cascaded,roth2018pancreas,roth2018multiscale}. Hierarchy can also enter the objective or output through label-tree losses, hierarchical multi-label prediction, or conditional paths~\cite{wang2026,li2022,cheng2026,becker2025}. HBC differs by using a fixed-depth root--group--leaf factorization whose coordinates are predicted by dedicated dense decoders in one forward pass.
+
+Classical ECOC methods design binary codewords and decoding rules, often emphasizing codeword separation or robustness~\cite{dietterich1995,allwein2000,escalera2010,pujol2006,passerini2004}. HBC instead derives two explicit coordinates from a task taxonomy and uses ordinary binary expansion as a minimum-width coordinate representation. It neither maximizes Hamming distance nor claims error correction. Universal and multi-domain systems share parameters across tasks~\cite{huang2019,zhang2021,butoi2023,liu2022}; HBC is complementary because its codebook and output width are regenerated for a specified taxonomy.
+
+\section{Method}
+\subsection{Problem formulation}
+Let $x\in\R^{D\times H\times W}$ denote a 3D image and $y\in\{0,1,\ldots,C\}^{D\times H\times W}$ its mutually exclusive segmentation, where 0 is background. A categorical model predicts $C+1$ logits per voxel. HBC-Net instead predicts a binary vector that encodes foreground membership, group identity, and within-group identity through a task-dependent map
+\begin{equation}
+\phi:\{0,1,\ldots,C\}\rightarrow\{0,1\}^{B}.
+\label{eq:mapping}
+\end{equation}
+For voxel $v$, the binary target is $b_v=\phi(y_v)$ and background is $\phi(0)=\mathbf{0}^{B}$. At inference, a table generated from the same ordered taxonomy maps thresholded patterns back to the original semantic label space.
+
+\subsection{Ordinary-binary Hierarchical Binary Codebook}
+Let the foreground classes be partitioned into an ordered hierarchy
+\begin{equation}
+\mathcal{H}=(\mathcal{C}_0,\ldots,\mathcal{C}_{N_g-1}),
+\end{equation}
+where groups are non-empty, pairwise disjoint, and cover all foreground classes. Define $N_{\ell}=\max_j|\mathcal{C}_j|$, $B_g=\lceil\log_2N_g\rceil$, $B_{\ell}=\lceil\log_2N_{\ell}\rceil$, and $B=1+B_g+B_{\ell}$. For $c\in\mathcal{C}_j$, let $g(c)=j$ and let $\ell(c)$ be its zero-based position in the ordered group. With $\operatorname{bin}_m(q)$ denoting the unsigned, most-significant-bit-first ordinary $m$-bit representation of $q$,
+\begin{equation}
+\phi(c)=
+\begin{cases}
+\mathbf{0}^{B}, & c=0,\\
+1\concat\operatorname{bin}_{B_g}(g(c))\concat\operatorname{bin}_{B_{\ell}}(\ell(c)), & c>0.
+\end{cases}
+\label{eq:code}
+\end{equation}
+
+\begin{proposition}[Injectivity and exact valid-code recovery]
+The mapping in \cref{eq:code} is injective on $\{0,\ldots,C\}$. Therefore, a lookup table generated from $\mathcal{H}$ exactly recovers every valid class code.
+\end{proposition}
+\begin{proof}
+Background has foreground bit zero and every foreground code has foreground bit one. Equality of two foreground codes implies equality of the fixed-width group fields and then of the leaf fields. The ordered group has one class at each within-group position, so the two classes are identical.
+\end{proof}
+
+\begin{proposition}[Coordinate-wise fixed-width minimality]
+Any fixed-width binary field that distinguishes $N_g$ groups requires at least $\lceil\log_2N_g\rceil$ bits, and any shared fixed-width field that distinguishes up to $N_{\ell}$ leaves requires at least $\lceil\log_2N_{\ell}\rceil$ bits. HBC attains both bounds.
+\end{proposition}
+\begin{proof}
+A $k$-bit field has at most $2^k$ states. Injective encoding of $N$ states requires $2^k\geq N$, hence $k\geq\lceil\log_2N\rceil$. Apply the argument separately to the group and leaf fields.
+\end{proof}
+
+These bounds are conditional on fixed-width, separately addressable hierarchy fields; they do not imply globally minimum code length or Hamming optimality. Reordering groups or leaves preserves width, injectivity, and exact inversion, but can change bit prevalence and Hamming geometry. The ordering is therefore part of the task specification.
+
+For TotalSegmentator-v2, $N_g=15$ and $N_{\ell}=14$, giving $B_g=B_{\ell}=4$ and $B=9$ maps for 117 foreground classes. Group pattern \bits{1111} and leaf indices 14--15 are unassigned. The normative fields are ordinary binary and most-significant-bit first. The canonical CSV SHA-256 is\par\smallskip
+\begin{center}
+\ttfamily\footnotesize
+24e36426c215e5102652a1347abba52ed\allowbreak
+68e2ec3493647c8aa99ca6906c2a42f
+\end{center}
+\smallskip\noindent
+The complete mapping and digest convention are given in the supplementary material. A result is attributable to this method instance only when its archived codebook artifact has the same content and digest.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig1.png}
+\caption{Ordinary-binary HBC and its TotalSegmentator-v2 instantiation. The hierarchy determines one foreground bit, four group bits, and four within-group bits. The representation is a coordinate factorization, not an error-correcting code or learned anatomical metric.}
+\label{fig:hbc}
+\end{figure}
+
+\subsection{HBC-Net architecture}
+HBC-Net consists of a shared U-Mamba encoder, three hierarchy-aligned decoding branches, two gated-affine modulation modules, and three binary heads (\cref{fig:architecture}). The encoder produces six multiscale features $\{E_i\}_{i=0}^{5}$, where $E_0$ has the highest spatial resolution and $E_5$ is the bottleneck. If the generated nnU-Net plan contains five stages, an anisotropic stage with stride $1\times2\times2$ is appended locally to obtain the six-scale contract.
+
+The foreground decoder combines $E_5$ with skips $E_4,\ldots,E_0$ and produces $\{F_i\}_{i=0}^{5}$. Its full-resolution head yields foreground logit $L_0$ and probability $P_0=\sigma(L_0)$. The group branch receives modulated encoder features $\{R_i\}$ and outputs four group logits $L_g$ with probabilities $P_g=\sigma(L_g)$. The leaf branch receives $\{Q_i\}$ and outputs four leaf logits $L_{\ell}$ with probabilities $P_{\ell}=\sigma(L_{\ell})$. Thus the semantic prediction tensor is $[L_0,L_g,L_{\ell}]$ with nine channels.
+
+Each up block trilinearly resizes the lower-resolution feature, projects lower and skip tensors with $1\times1\times1$ convolutions, adds them, and refines the sum with a residual 3D convolutional block~\cite{he2016}. Each binary head contains a residual block, a $3\times3\times3$ convolution, GELU, and a final $1\times1\times1$ projection.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig2.png}
+\caption{HBC-Net architecture. A shared six-scale U-Mamba encoder feeds foreground, group, and leaf decoders. Coarse probabilities and continuous decoder features condition finer levels through bounded gated-affine modulation.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Hierarchy-conditioned gated-affine modulation}
+Let $\resize_i(\cdot)$ denote trilinear interpolation to the spatial size of $E_i$ with corner alignment disabled. The group conditioning tensor is
+\begin{equation}
+H_i^g=\left[W_i^E E_i,\;W_i^F\resize_i(F_i),\;\resize_i(P_0)\right],
+\end{equation}
+where $W_i^E$ and $W_i^F$ are $1\times1\times1$ projections and brackets denote channel concatenation. A gate and an affine branch compute
+\begin{align}
+g_i^g &= \sigma\!\left(\operatorname{IN}(U_i^g H_i^g)\right),\\
+[\widetilde{\alpha}_i^g,\widetilde{\beta}_i^g] &= \operatorname{IN}(V_i^g H_i^g),\\
+\alpha_i^g&=\tanh(\widetilde{\alpha}_i^g),\qquad
+\beta_i^g=\tanh(\widetilde{\beta}_i^g),
+\end{align}
+where $U_i^g$ and $V_i^g$ are $1\times1\times1$ convolutions and $\operatorname{IN}$ is affine instance normalization. The group input is
+\begin{equation}
+R_i=E_i+0.1\,g_i^g\odot(\alpha_i^g\odot E_i+\beta_i^g).
+\label{eq:groupmod}
+\end{equation}
+
+Leaf conditioning additionally includes the multiscale group-decoder feature $G_i$ and the four group probabilities:
+\begin{equation}
+H_i^{\ell}=\left[W_i^E E_i,\;W_i^F\resize_i(F_i),\;W_i^G\resize_i(G_i),\;\resize_i(P_0),\;\resize_i(P_g)\right].
+\end{equation}
+The leaf gate and affine parameters are generated with the same sigmoid/tanh construction, and
+\begin{equation}
+Q_i=E_i+0.1\,g_i^{\ell}\odot(\alpha_i^{\ell}\odot E_i+\beta_i^{\ell}).
+\label{eq:leafmod}
+\end{equation}
+The probabilities $P_0$ and $P_g$ are not detached; consequently, group and leaf losses can propagate through the conditioning paths to coarser branches. The residual scale 0.1 bounds the initial perturbation while preserving the encoder feature path. This construction is related to feature-wise conditioning~\cite{perez2018}.
+
+\subsection{Masked branch objectives}
+For branch $q\in\{f,g,\ell\}$, sample $n$, bit $k$, and voxel $v$, let $z^q_{nkv}$ be a logit, $t^q_{nkv}\in\{0,1\}$ its target, and $p^q_{nkv}=\sigma(z^q_{nkv})$. The branch widths are $K_f=1$, $K_g=4$, and $K_{\ell}=4$. Foreground loss is evaluated on all valid voxels, whereas group and leaf losses are restricted to foreground voxels:
+\begin{equation}
+m^f_{nv}=\ind[y_{nv}\neq-1],\qquad
+m^g_{nv}=m^{\ell}_{nv}=\ind[y_{nv}>0].
+\label{eq:masks}
+\end{equation}
+The mask is expanded over bit channels. The masked logit-space binary cross-entropy is
+\begin{equation}
+\mathcal{L}^{q}_{\mathrm{BCE}}=
+\frac{\sum_{n,k,v}m^q_{nv}\,\ell_{\mathrm{BCEWithLogits}}(z^q_{nkv},t^q_{nkv})}
+{\max\!\left(\sum_{n,k,v}m^q_{nv},10^{-8}\right)}.
+\label{eq:bce}
+\end{equation}
+For Dice, overlap is computed over spatial dimensions separately for each sample and bit:
+\begin{equation}
+D^q_{nk}=\frac{2\sum_v m^q_{nv}p^q_{nkv}t^q_{nkv}+10^{-5}}
+{\sum_v m^q_{nv}p^q_{nkv}+\sum_v m^q_{nv}t^q_{nkv}+10^{-5}},
+\end{equation}
+\begin{equation}
+\mathcal{L}^{q}_{\mathrm{Dice}}=\frac{1}{N K_q}\sum_{n=1}^{N}\sum_{k=1}^{K_q}(1-D^q_{nk}),\qquad
+\mathcal{L}^{q}=\mathcal{L}^{q}_{\mathrm{Dice}}+\mathcal{L}^{q}_{\mathrm{BCE}}.
+\label{eq:branchloss}
+\end{equation}
+Bits are weighted equally and no positive-class weight is used. If a crop contains no foreground, the expanded group/leaf mask is empty: the masked BCE numerator is zero and the smoothed Dice evaluates to zero loss for those masked branches.
+
+\subsection{Progressive optimization}
+The active objective at stage $s$ is
+\begin{equation}
+\mathcal{L}^{(s)}=w_f^{(s)}\mathcal{L}^{f}+w_g^{(s)}\mathcal{L}^{g}+w_{\ell}^{(s)}\mathcal{L}^{\ell},
+\end{equation}
+with unit weights for active branches and zero weights for inactive branches. Parameter freezing follows the same hierarchy: the foreground stage trains the encoder and foreground branch; the group stage additionally enables group modulation and decoding; from the leaf stage onward all parameters are trainable. AdamW is rebuilt at every stage boundary, which resets its moment estimates. Weight decay is $3\times10^{-5}$, the learning rate is constant within each stage, and gradient norm is clipped at 5.0. The executed schedule is listed in \cref{tab:schedule}.
+
+\begin{table}[t]
+\centering\small
+\caption{Progressive branch activation and optimization schedule. Epoch intervals are one-indexed.}
+\label{tab:schedule}
+\begin{tabular}{l c l c}
+\toprule
+Stage & Epochs & Trainable/active hierarchy & Learning rate\\
+\midrule
+Foreground & 1--10 & Encoder + foreground & $3\times10^{-4}$\\
+Group & 11--40 & Foreground + group & $2\times10^{-4}$\\
+Leaf & 41--50 & All branches & $1\times10^{-4}$\\
+Joint & 51--1000 & All branches & $5\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Executable method identity}
+The mathematical description does not by itself identify an executed experiment. We therefore define the run identity as
+\begin{equation}
+\Omega=(h_{\mathrm{src}},h_{\mathrm{split}},h_{\mathrm{plan}},h_{\mathrm{code}},h_{\mathrm{ckpt}},\eta_{\mathrm{run}},\eta_{\mathrm{decode}}),
+\label{eq:executiontuple}
+\end{equation}
+where the $h$ terms are cryptographic identifiers for source, split, plan, codebook, and checkpoint artifacts, and $\eta_{\mathrm{run}}$ and $\eta_{\mathrm{decode}}$ are the complete training and decoding configurations. For the declared TotalSegmentator-v2 experiment, $h_{\mathrm{code}}$ must correspond to the ordinary-binary CSV digest stated above, and the progressive override must encode the boundaries and learning rates in \cref{tab:schedule}. Repository defaults are not part of the method specification unless they match $\Omega$. The checkpoint filename, probability-to-bit comparator, invalid-code strategy, component-filter flag, connectivity, and threshold schedule are likewise elements of $\eta_{\mathrm{decode}}$. This convention separates a reproducible experimental identity from mutable public-code defaults.
+
+\subsection{Semantic reconstruction and post-processing}
+Inference first produces nine full-volume logits with nnU-Net sliding-window aggregation. The table-generating decoder converts sigmoid probabilities to bits with $p\geq0.5$, matching its probability-to-bit implementation, to obtain a 9-bit pattern $\hat b$. If its foreground bit is zero, the voxel is assigned background. A valid foreground pattern is decoded by direct ordinary-binary lookup. For an unassigned foreground pattern, define
+\begin{equation}
+\mathcal{A}(\hat b)=
+\begin{cases}
+\{c>0:\operatorname{bin}_{4}(g(c))=\hat b_g\}, & \text{if this set is non-empty},\\
+\{1,\ldots,117\}, & \text{otherwise}.
+\end{cases}
+\end{equation}
+The repaired class is
+\begin{equation}
+\hat c=\min\left(\argmin_{c\in\mathcal{A}(\hat b)}d_H(\hat b,\phi(c))\right),
+\label{eq:repair}
+\end{equation}
+where the outer minimum gives the lower-label-ID tie rule. The resulting 512-entry pattern-to-label table converts every voxel to a conventional dense label in $\{0,\ldots,117\}$, i.e., background plus 117 foreground identities.
+
+This conversion is an explicit part of the segmentation pipeline: bit maps are intermediate outputs, not the reported task labels. Under the declared TotalSegmentator-v2 inference protocol, the reconstructed semantic volume is then filtered class by class using 26-connectivity. Let $\{S_{cj}\}_{j=1}^{M_c}$ be the connected components of predicted class $c$, let $L_c=\max_j|S_{cj}|$, and let $T_{\rho(c)}(L_c)$ be the category-dependent threshold listed in the supplement. The retained set is
+\begin{equation}
+\widetilde{S}_{cj}=
+\begin{cases}
+S_{cj}, & |S_{cj}|\geq T_{\rho(c)}(L_c),\\
+S_{cj^\star}, & j=j^\star\text{ and no component reaches the threshold},\\
+\varnothing, & \text{otherwise},
+\end{cases}
+\label{eq:ccfilter}
+\end{equation}
+where $j^\star$ is a deterministic largest-component index. The final output is a standard semantic NIfTI volume with background and 117 foreground labels, and semantic Dice is computed from this post-processed volume. Because this operation is formulation-specific, the observed HBC--categorical difference includes its effect; it is not attributed to binary coding alone.
+
+\section{Experiments}
+\subsection{Datasets, splits, and taxonomies}
+\paragraph{TotalSegmentator-v2.}
+TotalSegmentator-v2 contains 1,228 whole-body CT volumes with 117 foreground structures~\cite{wasserthal2023dataset}. The held-out 89-case benchmark partition is used for testing. The remaining 1,139 cases are divided by the fixed framework fold-0 split into 1,082 training and 57 validation cases. The split is shared across HBC-Net, the categorical reference, ablations, and in-house architecture reruns.
+
+For reporting only, the 117 classes are aggregated into Organs, Vertebrae, Muscles, Ribs, and Vessels. These five reporting categories are distinct from the 15 ordered HBC groups used to construct the codebook.
+
+\paragraph{AMOS22-CT.}
+AMOS22 contains 500 CT and 100 MRI volumes with voxel-level annotations of 15 abdominal organs~\cite{ji2022amos}. We report the CT-only task, whose official partition contains 200 training, 100 validation, and 200 hidden-test volumes. The author-supplied experiment states that a task-specific HBC representation was generated for the 15-organ taxonomy rather than reusing the TotalSegmentator-v2 codebook. However, the supplied materials do not include the AMOS22 group/leaf ordering, $N_g$, $N_{\ell}$, output width, machine-readable codebook, or digest. The AMOS22 result is therefore treated as supplementary external evidence and not as a protocol-matched replication or a reproducible test of codebook transfer.
+
+\subsection{Implementation and checkpoint protocol}
+\paragraph{TotalSegmentator-v2.}
+All TotalSegmentator-v2 experiments use the nnU-Net-v2 \texttt{3d\_fullres} pipeline with a U-Mamba encoder. Volumes are resampled to $1.5\times1.5\times1.5$ mm and normalized with the nnU-Net CT scheme. Recorded foreground intensity statistics are mean $-104.44$ HU, standard deviation $505.35$ HU, and 0.5th/99.5th percentiles $-1003$ and $1546$ HU. The patch size is $128\times160\times160$, the batch size is two, and deep supervision is disabled. Left--right mirroring is disabled because many labels are side-specific; the remaining nnU-Net spatial and intensity augmentations are retained.
+
+Training uses 100 iterations and validation uses 10 iterations per epoch for 1,000 epochs. Training-time validation monitors the total binary objective and bit-level foreground/group/leaf overlap; it does not decode the validation set into 117 semantic classes and is therefore not described as a semantic Overall-Dice model-selection procedure. That validation path uses $p>0.5$ for bit metrics, whereas the table-generating decoder uses $p\geq0.5$; the reported semantic pipeline follows the decoder convention. Checkpoints are saved every 25 epochs. The reported held-out evaluation uses the prespecified final checkpoint after epoch 1,000 (\texttt{checkpoint\_final.pth}) for both HBC-Net and the categorical reference, followed by one test-set evaluation. Sliding-window inference uses a tile step of 0.5, Gaussian weighting, and no mirroring. The exact checkpoint, ordinary-binary codebook, configuration, and evaluation script are treated as a bound artifact set.
+
+\paragraph{AMOS22-CT.}
+The author-supplied record identifies one frozen AMOS22-CT prediction submission and reports its aggregate server scores. No executed preprocessing, spacing, patch/batch plan, optimizer, schedule, checkpoint rule, codebook artifact, model/ensemble composition, external-pretraining declaration, test-time augmentation, submission identifier, or submission date was included in the materials reviewed. These quantities are not inferred from the TotalSegmentator-v2 experiment. Until the complete AMOS22 execution tuple is archived, the result is used only to show that an HBC-Net prediction was submitted to a second benchmark; it does not support reproducibility, parameter-transfer, code-width, or causal component claims.
+
+\begin{table}[t]
+\centering\small
+\caption{Principal settings for the TotalSegmentator-v2 experiments.}
+\label{tab:settings}
+\begin{tabularx}{\linewidth}{p{0.32\linewidth} X}
+\toprule
+Item & Setting\\
+\midrule
+Data split & 1,082 training / 57 validation / 89 held-out test cases\\
+Pipeline & nnU-Net-v2 \texttt{3d\_fullres}; six-scale U-Mamba encoder\\
+Spacing; patch; batch & $1.5^3$ mm; $128\times160\times160$; 2\\
+Deep supervision / mirroring & Disabled / disabled\\
+Training & 1,000 epochs; 100 train and 10 validation iterations per epoch\\
+Optimizer & AdamW; $3\times10^{-5}$ weight decay; rebuilt at stage boundaries; gradient clipping 5.0\\
+Checkpoint & Every 25 epochs; fixed final checkpoint after epoch 1,000 for test inference\\
+Spatial inference & Tile step 0.5; Gaussian aggregation; no mirroring\\
+HBC semantic decision & $p\geq0.5$; lookup; constrained repair; background + 117-label reconstruction; class-wise component filtering\\
+Categorical decision & 118-way softmax argmax; semantic evaluation on the resulting label volume\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation protocol and evidential scope}
+\paragraph{TotalSegmentator-v2.}
+For test case $i$ and foreground class $c$, Dice is computed when $c$ is present in the reference:
+\begin{equation}
+\operatorname{DSC}_{i,c}=\frac{2\operatorname{TP}_{i,c}}
+{2\operatorname{TP}_{i,c}+\operatorname{FP}_{i,c}+\operatorname{FN}_{i,c}}.
+\end{equation}
+Let $\mathcal{I}_c$ be the test cases in which $c$ is reference-present. The class score is
+\begin{equation}
+\operatorname{DSC}_{c}=\frac{1}{|\mathcal{I}_c|}\sum_{i\in\mathcal{I}_c}\operatorname{DSC}_{i,c},
+\end{equation}
+and Overall Dice is the unweighted mean over 117 foreground classes. The same evaluator is applied to all reconstructed semantic predictions.
+
+Dice is the reported TotalSegmentator-v2 metric because that experiment focuses on large-label volumetric overlap under a common protocol. No surface-distance metric is reported for TotalSegmentator-v2. Accordingly, that benchmark does not support claims about Hausdorff distance, normalized surface Dice, or boundary accuracy. The present-class convention also excludes cases in which a class is absent from the reference, so absent-class false-positive burden is not quantified on TotalSegmentator-v2~\cite{taha2015}.
+
+\paragraph{AMOS22-CT.}
+The official AMOS22 evaluation reports class-wise Dice and normalized surface Dice (NSD), summarized as unweighted means over the 15 foreground organs~\cite{ji2022amos}:
+\begin{equation}
+\operatorname{mDice}=\frac{1}{15}\sum_{c=1}^{15}\operatorname{Dice}_{c},
+\qquad
+\operatorname{mNSD}=\frac{1}{15}\sum_{c=1}^{15}\operatorname{NSD}_{c}.
+\label{eq:amosmetrics}
+\end{equation}
+The author-reported server aggregates are used directly; no local reimplementation of the hidden-test metric is claimed. mNSD is boundary sensitive, but an AMOS22 aggregate cannot substitute for a surface analysis on TotalSegmentator-v2 because the datasets, labels, prediction configurations, and evaluators differ. The supplied AMOS22 record also provides no per-organ, per-case, or repeated-training uncertainty.
+
+\paragraph{Statistical scope.}
+Each in-house TotalSegmentator-v2 configuration was trained once, so the corresponding tables describe fixed-run observations rather than seed-to-seed uncertainty. The AMOS22 values likewise describe one submitted prediction configuration. No $p$-value or statistical-significance claim is made.
+
+\subsection{Controlled integrated-system categorical reference}
+The primary reference is an in-house categorical U-Mamba system. It uses the same six-stage encoder plan, data split, preprocessing, patch and batch size, augmentation, training duration, declared learning-rate boundaries, terminal-checkpoint convention, and sliding-window geometry as HBC-Net. The categorical model uses a flat decoder and a 118-way softmax head, whereas HBC-Net uses three hierarchy-specific paths together with branch-wise binary objectives, inter-level conditioning, progressive activation, code-table reconstruction, invalid-pattern repair, and the declared semantic component filter. The supplied material does not include the exact categorical loss implementation, its ignore-label/empty-target behavior, the categorical parameter count, or an immutable baseline architecture record. Consequently, the comparison is not described as loss-matched or parameter-matched; these records remain required for reproducibility.
+
+The two systems are intentionally not topology- or decision-identical. This design is defensible for evaluating the proposed representation--architecture co-design, but it changes the estimand: the comparison controls the data, encoder family, training budget, checkpoint convention, and spatial inference while allowing formulation-specific decoder, objective, optimization state, semantic decision, and post-processing. The observed difference therefore concerns two complete pipelines. It is neither a code-only ablation nor a direct estimate of the effect of ordinary binary indexing. The within-HBC ablations examine selected architecture components but do not isolate every pipeline difference.
+
+\begin{table}[t]
+\centering\small
+\caption{Controlled variables and formulation-specific components in the primary integrated-system comparison.}
+\label{tab:matched}
+\begin{tabularx}{\linewidth}{p{0.22\linewidth} X X}
+\toprule
+Factor & Categorical U-Mamba & HBC-Net\\
+\midrule
+Data and encoder & Same split, preprocessing, six-scale U-Mamba plan & Same\\
+Training budget & Same patch/batch, 1,000 epochs, augmentations, LR boundaries & Same\\
+Checkpoint/spatial inference & Final epoch checkpoint; same sliding-window geometry & Same\\
+Decoder & One flat categorical path & Three hierarchy-aligned paths\\
+Semantic output & 118 logits; softmax argmax & 1+4+4 logits; $p\geq0.5$; lookup/repair\\
+Final semantic processing & HBC reconstruction not applicable & background + 117-label reconstruction and 26-connected filtering\\
+Objective & Executed categorical objective; exact implementation to archive & Masked branch Dice+BCE\\
+Conditioning & None & Foreground-to-group-to-leaf gated-affine modulation\\
+Activation & All semantic parameters active & Progressive hierarchy activation\\
+Interpretation & \multicolumn{2}{p{0.70\linewidth}}{Complete-pipeline comparison; the 3.01-point observation includes formulation-specific decoding and post-processing.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Primary comparison}
+\Cref{tab:primary} reports the controlled integrated-system result. HBC-Net has an observed 3.01-point higher Overall Dice in the two fixed runs. This value includes all formulation-specific elements listed in \cref{tab:matched}, including HBC semantic reconstruction and component filtering. Category-level values show where the complete pipelines differ; they do not identify a biological mechanism or a single causal component.
+
+\begin{table}[t]
+\centering\small
+\caption{Primary controlled integrated-system comparison on the TotalSegmentator-v2 test set, DSC (\%). Each row is one training run; the observed difference includes formulation-specific semantic processing.}
+\label{tab:primary}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Organs & Vertebrae & Muscles & Ribs & Vessels & Overall\\
+\midrule
+Categorical U-Mamba & 84.31 & 85.89 & 82.23 & 82.97 & 84.59 & 84.23\\
+HBC-Net & 85.72 & 88.95 & 93.88 & 85.78 & 86.20 & 87.24\\
+Observed difference & +1.41 & +3.06 & +11.65 & +2.81 & +1.61 & +3.01\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{In-house architecture context}
+\Cref{tab:benchmark} provides contextual in-house reruns evaluated with the same split and semantic Dice script. Citations identify the original architectures, not the source of the reported numbers. Because architecture-specific optimization choices remain, this table is descriptive rather than a one-factor control; the primary comparison is \cref{tab:primary}.
+
+\begin{table}[p]
+\centering\footnotesize
+\caption{In-house reimplementation benchmark on the TotalSegmentator-v2 test set, DSC (\%).}
+\label{tab:benchmark}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method (in-house rerun) & Organs & Vertebrae & Muscles & Ribs & Vessels & Overall\\
+\midrule
+UNETR~\cite{hatamizadeh2022} & 73.68 & 61.31 & 83.32 & 62.97 & 61.65 & 71.03\\
+SwinUNETR-S~\cite{tang2022} & 78.77 & 64.28 & 85.87 & 70.35 & 62.35 & 74.73\\
+nnFormer~\cite{zhou2023} & 79.81 & 73.72 & 74.76 & 74.61 & 74.58 & 75.99\\
+DiNTS~\cite{he2021dints} & 80.22 & 72.09 & 86.27 & 73.54 & 71.07 & 77.64\\
+UNesT~\cite{yu2023} & 80.75 & 71.93 & 86.43 & 72.79 & 69.61 & 78.58\\
+3D UX-Net~\cite{lee2023} & 83.54 & 80.26 & 87.51 & 82.48 & 75.88 & 82.53\\
+SwinUNETR-B~\cite{tang2022} & 83.46 & 79.76 & 87.57 & 82.61 & 75.23 & 83.24\\
+nnU-Net~\cite{isensee2021} & 82.24 & 82.89 & 86.98 & 85.27 & 75.51 & 83.44\\
+SwinUNETR-L~\cite{tang2022} & 83.26 & 82.03 & 88.15 & 83.69 & 75.37 & 83.68\\
+Categorical U-Mamba~\cite{ma2024} & 84.31 & 85.89 & 82.23 & 82.97 & 84.59 & 84.23\\
+Swin SMT~\cite{plotka2024} & 84.05 & 83.67 & 88.97 & 87.02 & 78.29 & 85.90\\
+HBC-Net & 85.72 & 88.95 & 93.88 & 85.78 & 86.20 & 87.24\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\FloatBarrier
+\subsection{External benchmark on AMOS22-CT}
+\label{sec:amos22}
+\Cref{tab:amos22} places the author-reported HBC-Net aggregate beside selected published AMOS22-CT values. The first six baselines are reported with the AMOS dataset~\cite{ji2022amos}; nnMamba reports an online-test submission~\cite{gong2024nnmamba}; and MedNeXt-L reports a five-fold ensemble~\cite{roy2023}. The selection is not exhaustive, and the methods differ in architecture, training protocol, model selection, pretraining, and/or ensembling. The table is therefore contextual and must not be interpreted as a controlled ranking.
+
+\begin{table}[H]
+\centering
+\caption{Selected reported results on the AMOS22-CT test set. Values are percentages. $\dagger$ denotes the five-fold MedNeXt-L ensemble. The table is non-exhaustive and not protocol matched.}
+\label{tab:amos22}
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{lcc}
+\toprule
+Method & mDice $\uparrow$ & mNSD $\uparrow$\\
+\midrule
+U-Net~\cite{ji2022amos}      & 89.04 & 78.32\\
+V-Net~\cite{ji2022amos}      & 82.92 & 67.56\\
+CoTr~\cite{ji2022amos}       & 80.86 & 66.31\\
+nnFormer~\cite{ji2022amos}   & 85.61 & 72.48\\
+UNETR~\cite{ji2022amos}      & 79.43 & 60.84\\
+Swin-UNETR~\cite{ji2022amos} & 86.32 & 73.83\\
+nnMamba~\cite{gong2024nnmamba} & 89.63 & 79.73\\
+MedNeXt-L$^{\dagger}$~\cite{roy2023} & 91.77 & 84.00\\
+\midrule
+HBC-Net (author-reported) & 92.13 & 83.67\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The author-supplied record gives 92.13\% mDice and 83.67\% mNSD for one AMOS22-CT server submission. These values are reported without a rank or state-of-the-art claim. The absence of a submission identifier, execution configuration, per-organ results, and prediction artifacts prevents independent verification and prevents a fair attribution of differences relative to the selected literature methods.
+
+AMOS22 complements rather than replaces the TotalSegmentator-v2 comparison. It indicates that an HBC-Net prediction can be evaluated in a 15-organ abdominal task and provides one aggregate surface-sensitive value. It does not validate the TotalSegmentator-v2 codebook on a second dataset, quantify transfer of the hierarchy design, or compensate for the absence of TotalSegmentator-v2 surface metrics. Until the AMOS execution tuple is released, it should remain secondary evidence rather than a principal contribution.
+
+\subsection{Ablation analysis}
+\Cref{tab:ablations} reports one fixed run per variant. M1 reuses one decoder module at all hierarchy levels and also reduces the number of unique decoder parameters; its degradation therefore reflects the tested shared, lower-unique-capacity system rather than a pure specialization effect. M2--M4 compare complete, partial, and absent conditioning paths. M5 and M6 test gate-only and affine-only modulation. M7 and M8 remove the explicit group probability or continuous group-decoder feature from leaf conditioning. Because each variant has one run, the values are descriptive and their non-monotonic ordering should not be interpreted as independent additive effects.
+
+\begin{table}[p]
+\centering\scriptsize
+\caption{Ablation study on TotalSegmentator-v2, DSC (\%). Each variant is one training run.}
+\label{tab:ablations}
+\begin{tabular}{c p{0.38\linewidth} rrrrrr}
+\toprule
+Variant & Modification & Org. & Vert. & Musc. & Ribs & Vess. & Overall\\
+\midrule
+M0 & Full HBC-Net & 85.72 & 88.95 & 93.88 & 85.78 & 86.20 & 87.24\\
+M1 & One weight-shared decoder across levels & 75.72 & 66.45 & 90.02 & 59.16 & 67.79 & 70.04\\
+M2 & No group or leaf modulation & 79.22 & 80.65 & 89.99 & 75.34 & 76.75 & 79.27\\
+M3 & No foreground-guided group modulation & 78.81 & 80.81 & 90.66 & 72.98 & 76.55 & 78.68\\
+M4 & No group-guided leaf modulation & 78.48 & 78.79 & 90.60 & 72.23 & 74.80 & 77.69\\
+M5 & Gate-only modulation & 73.91 & 66.84 & 88.59 & 63.51 & 67.69 & 70.37\\
+M6 & Affine-only modulation & 72.80 & 70.05 & 88.36 & 62.44 & 70.42 & 70.86\\
+M7 & No group-probability prior in leaf module & 73.63 & 73.44 & 89.31 & 68.17 & 68.80 & 73.05\\
+M8 & No continuous group-decoder feature $G_i$ & 72.30 & 71.83 & 88.88 & 65.95 & 67.91 & 71.60\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Semantic-output compactness}
+A categorical semantic tensor has $C+1$ channels, whereas HBC has
+\begin{equation}
+B=1+\lceil\log_2N_g\rceil+\lceil\log_2N_{\ell}\rceil.
+\end{equation}
+For the reported patch, $V=128\times160\times160=3{,}276{,}800$. A full-resolution FP32 tensor requires $4V(118)=1.44$ GiB for categorical logits and $4V(9)=0.11$ GiB for HBC logits, an exact reduction of $1-9/118=92.3729\%$. In FP16, the corresponding values are approximately 0.72 and 0.055 GiB. The class-dependent final projection and any materialized semantic target, probability, or sliding-window accumulation tensor scale by the same channel ratio.
+
+This is a representation-level result. HBC-Net has three feature decoders, so the channel calculation does not establish lower end-to-end peak memory, latency, throughput, FLOPs, or energy for the complete network.
+
+\subsection{Case-wise and qualitative analysis}
+For each held-out scan, a reporting-category Dice is obtained by averaging reference-present class Dice values within that category. \Cref{fig:casewise} shows all 89 HBC-Net cases with violin density and median bars. It describes patient-level heterogeneity for one trained model; it is not a paired improvement plot and does not estimate seed-level uncertainty.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/Fig3.png}
+\caption{Distribution of case-wise HBC-Net Dice on TotalSegmentator-v2. Jittered points are individual test cases and horizontal bars are medians.}
+\label{fig:casewise}
+\end{figure}
+
+\Cref{fig:qualitative} shows manual annotations and reconstructed HBC-Net predictions with 117 foreground labels from identical views for four cases. These examples illustrate semantic reconstruction from nine output maps and do not replace quantitative evaluation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/Fig4.png}
+\caption{Representative TotalSegmentator-v2 cases. Each column is one test volume; rows show the manual annotation and the final reconstructed HBC-Net segmentation from the same view.}
+\label{fig:qualitative}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+The principal TotalSegmentator-v2 result is a controlled comparison between two complete neural output pipelines. HBC-Net and categorical U-Mamba share the data, encoder plan, preprocessing, training budget, terminal-checkpoint convention, and spatial sliding-window inference. They differ in representation, decoder topology, objective, branch activation, semantic decision, and HBC-specific reconstruction/post-processing. The observed 3.01-point difference is therefore a complete-pipeline observation under the declared protocol. It is not evidence that replacing a categorical ID with ordinary binary bits, in isolation, causes the full difference, and it cannot identify the contribution of connected-component filtering without an additional matched analysis. Because the supplied baseline record does not establish exact loss or parameter matching, those forms of fairness are not claimed. The AMOS22-CT aggregate is supplementary cross-dataset evidence, not a matched causal control or an independently reproducible comparison.
+
+The ordinary-binary codebook supplies a mathematically transparent coordinate system. It reaches the counting lower bound for each separately addressable fixed-width coordinate and exactly recovers valid codes. It does not optimize Hamming separation: the minimum pairwise distance is one, and some one-bit changes map one valid class to another. Constrained repair only resolves unassigned patterns and cannot detect valid-to-valid errors. The complete code-space audit is therefore reported as a representation property in the supplement rather than as an error-correction claim.
+
+Closing the inference chain is important for interpreting the task. Training and sliding-window prediction occur in nine binary channels, but evaluation and deployment occur in the original semantic space. Probability thresholding with $p\geq0.5$, direct lookup, constrained repair, dense reconstruction of background plus 117 foreground labels, and class-wise component filtering form one declared HBC pipeline. The final NIfTI volume has the same label vocabulary as the categorical reference and is the object scored by Dice. Because component filtering is an optional executable switch in the implementation, its enabled state and threshold provenance must be recorded in the archived decode configuration; otherwise the table-generating pipeline remains ambiguous.
+
+The quantitative scope is deliberately limited by benchmark. On TotalSegmentator-v2, Dice provides a volumetric summary across 117 labels but does not characterize boundary distance, and the present-class averaging rule omits absent-reference cases. The manuscript therefore makes no TotalSegmentator-v2 boundary-accuracy or absent-class false-positive-burden claim. AMOS22 supplies one aggregate mNSD value, but a metric from a different dataset and undocumented prediction configuration cannot be used to infer TotalSegmentator-v2 boundary performance. Across both experiments, one run or one submission does not establish statistical significance or seed-level robustness.
+
+The output tensor is substantially more compact, but the overall network is not claimed to be globally more efficient. Three decoding paths add feature activations and computation. End-to-end memory, latency, and energy depend on implementation and hardware and are outside the representation-level channel calculation. Further limitations include the fixed root--group--leaf depth, expert-defined and order-sensitive taxonomies, one training run per in-house TotalSegmentator-v2 configuration, present-class Dice without a TotalSegmentator-v2 surface metric, an AMOS22 result lacking its execution record, hard binary targets, possible bit imbalance, and reliance on the U-Mamba/nnU-Net system. In addition, the mutable public-code defaults must be reconciled with the ordinary-binary manuscript and declared schedule before the results are reproducible.
+
+\section{Conclusion}
+HBC-Net factorizes segmentation classes into foreground, group, and within-group coordinates and aligns this ordinary-binary representation with three hierarchy-specific decoders. The method specifies gated-affine conditioning, masked branch objectives, progressive optimization, and reconstruction of a conventional semantic volume. In one controlled integrated-system TotalSegmentator-v2 comparison, HBC-Net achieved 87.24\% Overall Dice versus 84.23\% for categorical U-Mamba. The 3.01-point observation applies to the complete HBC pipeline, including its formulation-specific semantic processing, and is not an isolated binary-code effect. One author-reported AMOS22-CT server submission yielded 92.13\% mDice and 83.67\% mNSD; without the corresponding execution record, it remains supplementary evidence. For TotalSegmentator-v2, the nine-channel semantic output reduces raw full-resolution semantic-tensor storage by 92.37\%, without implying lower total network cost.
+
+\section*{Data and code availability}
+TotalSegmentator-v2 and AMOS22 are publicly available from their benchmark providers~\cite{wasserthal2023dataset,ji2022amos}. The accompanying supplement provides the complete ordered ordinary-binary TotalSegmentator-v2 codebook, canonical CSV digest, deterministic decoding definition, component-threshold schedule, and code-space audit. A reproducible release for the reported TotalSegmentator-v2 tables requires the exact source commit, split and plan files, environment overrides, ordinary-binary JSON, checkpoint checksum, inference command, \texttt{decode\_config.json}, and unrounded semantic outputs to be archived as one execution tuple. The supplied AMOS22 material contains aggregate scores only; its taxonomy/codebook, executed configuration, submission identifier/date, model or ensemble declaration, external-data/pretraining declaration, test-time augmentation, and prediction artifacts remain required before that experiment can be independently reproduced.
+
+\section*{Ethics statement}
+This study uses publicly released, de-identified benchmark datasets and involves no new patient recruitment or intervention.
+
+\section*{CRediT authorship contribution statement}
+Benxiang Jiang: Conceptualization, Methodology, Software, Formal analysis, Investigation, Validation, Visualization, Writing -- original draft, Writing -- review and editing. Haoyang Liu: Conceptualization, Methodology, Software, Formal analysis, Investigation, Validation, Data curation, Visualization, Writing -- original draft, Writing -- review and editing. Mingyang Bu: Software, Investigation, Validation, Data curation, Writing -- review and editing. Yiyang Hu: Methodology, Formal analysis, Validation, Writing -- review and editing. Zequn Zhang: Software, Data curation, Validation, Writing -- review and editing. Yuhan Meng: Investigation, Data curation, Visualization, Writing -- review and editing. Yunyi Cui: Investigation, Data curation, Validation, Writing -- review and editing. Xu Sun: Methodology, Software, Validation, Writing -- review and editing. Pei Zhao: Investigation, Data curation, Validation, Writing -- review and editing. Sha Zhao: Investigation, Validation, Project administration, Writing -- review and editing. Zhe Ma: Conceptualization, Methodology, Supervision, Project administration, Writing -- review and editing. Shuang Mei: Conceptualization, Methodology, Supervision, Project administration, Writing -- review and editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\FloatBarrier
+\input{references.tex}
+
+\end{document}

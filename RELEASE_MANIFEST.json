@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "repository_name": "HBC-Net",
+  "release_directory": "HBCNet_GitHub_clean_release",
+  "release_version": "0.1.0-rc1",
+  "created_utc": "2026-08-16T15:30:37Z",
+  "paper_target": "Neurocomputing manuscript: HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation",
+  "normative_totalseg117_method": {
+    "foreground_labels": 117,
+    "encoding": "ordinary_binary_msb_first",
+    "field_widths": {
+      "foreground": 1,
+      "group": 4,
+      "leaf": 4,
+      "total": 9
+    },
+    "canonical_csv_sha256": "24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f",
+    "semantic_output_labels": [
+      0,
+      117
+    ],
+    "final_threshold_comparator": "ge",
+    "final_threshold": 0.5,
+    "invalid_pattern_strategy": "group_prioritized_constrained_hamming",
+    "tie_break": "lower_label_id",
+    "postprocessing_connectivity": 26
+  },
+  "verification": {
+    "repository_alignment": {
+      "passed": 37,
+      "warnings": 1,
+      "failures": 0
+    },
+    "unit_tests": {
+      "passed": 20,
+      "failed": 0
+    },
+    "python_compileall": "passed",
+    "strict_release_check": "expected_to_fail_until_historical_author_artifacts_are_added"
+  },
+  "author_verification_warning": "TotalSegmentator-v2 label-to-component-threshold-category mapping must be compared with the historical table-generating decoder before statuses are changed to VERIFIED.",
+  "known_strict_blockers": [
+    "artifacts/splits/fold0.json",
+    "artifacts/plans/nnUNetPlans.json",
+    "artifacts/checkpoints/checkpoint_final.pth or immutable external record",
+    "artifacts/results/totalseg117_execution_manifest.json",
+    "configs/categorical_umamba/baseline.yaml",
+    "configs/amos22_ct/author_record.yaml",
+    "replacement of AUTHOR_REQUIRED values with real checksums",
+    "selection of an open-source software license by the authors"
+  ],
+  "payload_inventory_excluding_checksum_and_manifest_files": {
+    "file_count": 102,
+    "byte_count": 3176782
+  }
+}

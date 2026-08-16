@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible software defect
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not include patient data, credentials, or private dataset paths.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Minimal command or code
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Python, PyTorch, OS, package commit, and relevant config checksum.
+    validations:
+      required: true
+  - type: textarea
+    id: verifier
+    attributes:
+      label: Verification output
+      description: Paste `python scripts/verify_repository.py` and relevant test output.
+      render: text

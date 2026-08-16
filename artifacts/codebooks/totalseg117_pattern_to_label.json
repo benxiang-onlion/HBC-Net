@@ -1,0 +1,3595 @@
+{
+  "codebook_sha256": "24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f",
+  "comparator": "ge",
+  "invalid_strategy": "group_prioritized_constrained_hamming",
+  "same_group_preference": true,
+  "schema_version": "1.0",
+  "table": [
+    {
+      "bits": "000000000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 0,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 1,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 2,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 3,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 4,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 5,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 6,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000000111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 7,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 8,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 9,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 10,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 11,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 12,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 13,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 14,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000001111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 15,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 16,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 17,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 18,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 19,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 20,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 21,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 22,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000010111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 23,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 24,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 25,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 26,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 27,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 28,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 29,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 30,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000011111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 31,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 32,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 33,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 34,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 35,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 36,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 37,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 38,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000100111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 39,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 40,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 41,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 42,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 43,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 44,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 45,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 46,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000101111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 47,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 48,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 49,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 50,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 51,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 52,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 53,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 54,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000110111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 55,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 56,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 57,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 58,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 59,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 60,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 61,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 62,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "000111111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 63,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 64,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 65,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 66,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 67,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 68,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 69,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 70,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001000111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 71,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 72,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 73,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 74,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 75,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 76,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 77,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 78,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001001111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 79,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 80,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 81,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 82,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 83,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 84,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 85,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 86,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001010111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 87,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 88,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 89,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 90,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 91,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 92,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 93,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 94,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001011111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 95,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 96,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 97,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 98,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 99,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 100,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 101,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 102,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001100111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 103,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 104,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 105,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 106,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 107,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 108,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 109,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 110,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001101111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 111,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 112,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 113,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 114,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 115,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 116,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 117,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 118,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001110111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 119,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 120,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 121,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 122,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 123,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 124,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 125,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 126,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "001111111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 127,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 128,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 129,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 130,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 131,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 132,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 133,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 134,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010000111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 135,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 136,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 137,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 138,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 139,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 140,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 141,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 142,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010001111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 143,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 144,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 145,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 146,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 147,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 148,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 149,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 150,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010010111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 151,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 152,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 153,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 154,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 155,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 156,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 157,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 158,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010011111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 159,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 160,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 161,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 162,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 163,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 164,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 165,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 166,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010100111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 167,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 168,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 169,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 170,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 171,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 172,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 173,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 174,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010101111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 175,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 176,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 177,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 178,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 179,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 180,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 181,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 182,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010110111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 183,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 184,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 185,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 186,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 187,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 188,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 189,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 190,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "010111111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 191,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 192,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 193,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 194,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 195,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 196,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 197,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 198,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011000111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 199,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 200,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 201,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 202,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 203,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 204,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 205,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 206,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011001111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 207,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 208,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 209,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 210,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 211,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 212,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 213,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 214,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011010111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 215,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 216,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 217,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 218,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 219,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 220,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 221,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 222,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011011111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 223,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 224,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 225,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 226,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 227,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 228,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 229,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 230,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011100111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 231,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 232,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 233,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 234,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 235,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 236,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 237,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 238,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011101111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 239,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 240,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 241,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 242,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 243,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 244,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 245,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 246,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011110111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 247,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111000",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 248,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111001",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 249,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111010",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 250,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111011",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 251,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111100",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 252,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111101",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 253,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111110",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 254,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "011111111",
+      "label_id": 0,
+      "label_name": "background",
+      "pattern_int": 255,
+      "status": "foreground_zero_background"
+    },
+    {
+      "bits": "100000000",
+      "label_id": 1,
+      "label_name": "spleen",
+      "pattern_int": 256,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000001",
+      "label_id": 2,
+      "label_name": "kidney_right",
+      "pattern_int": 257,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000010",
+      "label_id": 3,
+      "label_name": "kidney_left",
+      "pattern_int": 258,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000011",
+      "label_id": 4,
+      "label_name": "gallbladder",
+      "pattern_int": 259,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000100",
+      "label_id": 5,
+      "label_name": "liver",
+      "pattern_int": 260,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000101",
+      "label_id": 7,
+      "label_name": "pancreas",
+      "pattern_int": 261,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000110",
+      "label_id": 8,
+      "label_name": "adrenal_gland_right",
+      "pattern_int": 262,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100000111",
+      "label_id": 9,
+      "label_name": "adrenal_gland_left",
+      "pattern_int": 263,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100001000",
+      "label_id": 23,
+      "label_name": "kidney_cyst_left",
+      "pattern_int": 264,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100001001",
+      "label_id": 24,
+      "label_name": "kidney_cyst_right",
+      "pattern_int": 265,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100001010",
+      "label_id": 3,
+      "label_name": "kidney_left",
+      "pattern_int": 266,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100001011",
+      "label_id": 4,
+      "label_name": "gallbladder",
+      "pattern_int": 267,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100001100",
+      "label_id": 5,
+      "label_name": "liver",
+      "pattern_int": 268,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100001101",
+      "label_id": 7,
+      "label_name": "pancreas",
+      "pattern_int": 269,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100001110",
+      "label_id": 8,
+      "label_name": "adrenal_gland_right",
+      "pattern_int": 270,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100001111",
+      "label_id": 9,
+      "label_name": "adrenal_gland_left",
+      "pattern_int": 271,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100010000",
+      "label_id": 6,
+      "label_name": "stomach",
+      "pattern_int": 272,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010001",
+      "label_id": 18,
+      "label_name": "small_bowel",
+      "pattern_int": 273,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010010",
+      "label_id": 19,
+      "label_name": "duodenum",
+      "pattern_int": 274,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010011",
+      "label_id": 20,
+      "label_name": "colon",
+      "pattern_int": 275,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010100",
+      "label_id": 21,
+      "label_name": "urinary_bladder",
+      "pattern_int": 276,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010101",
+      "label_id": 22,
+      "label_name": "prostate",
+      "pattern_int": 277,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010110",
+      "label_id": 15,
+      "label_name": "esophagus",
+      "pattern_int": 278,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100010111",
+      "label_id": 15,
+      "label_name": "esophagus",
+      "pattern_int": 279,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011000",
+      "label_id": 6,
+      "label_name": "stomach",
+      "pattern_int": 280,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011001",
+      "label_id": 18,
+      "label_name": "small_bowel",
+      "pattern_int": 281,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011010",
+      "label_id": 19,
+      "label_name": "duodenum",
+      "pattern_int": 282,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011011",
+      "label_id": 20,
+      "label_name": "colon",
+      "pattern_int": 283,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011100",
+      "label_id": 21,
+      "label_name": "urinary_bladder",
+      "pattern_int": 284,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011101",
+      "label_id": 22,
+      "label_name": "prostate",
+      "pattern_int": 285,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011110",
+      "label_id": 15,
+      "label_name": "esophagus",
+      "pattern_int": 286,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100011111",
+      "label_id": 15,
+      "label_name": "esophagus",
+      "pattern_int": 287,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100100000",
+      "label_id": 10,
+      "label_name": "lung_upper_lobe_left",
+      "pattern_int": 288,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100001",
+      "label_id": 11,
+      "label_name": "lung_lower_lobe_left",
+      "pattern_int": 289,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100010",
+      "label_id": 12,
+      "label_name": "lung_upper_lobe_right",
+      "pattern_int": 290,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100011",
+      "label_id": 13,
+      "label_name": "lung_middle_lobe_right",
+      "pattern_int": 291,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100100",
+      "label_id": 14,
+      "label_name": "lung_lower_lobe_right",
+      "pattern_int": 292,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100101",
+      "label_id": 16,
+      "label_name": "trachea",
+      "pattern_int": 293,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100100110",
+      "label_id": 12,
+      "label_name": "lung_upper_lobe_right",
+      "pattern_int": 294,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100100111",
+      "label_id": 13,
+      "label_name": "lung_middle_lobe_right",
+      "pattern_int": 295,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101000",
+      "label_id": 10,
+      "label_name": "lung_upper_lobe_left",
+      "pattern_int": 296,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101001",
+      "label_id": 11,
+      "label_name": "lung_lower_lobe_left",
+      "pattern_int": 297,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101010",
+      "label_id": 12,
+      "label_name": "lung_upper_lobe_right",
+      "pattern_int": 298,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101011",
+      "label_id": 13,
+      "label_name": "lung_middle_lobe_right",
+      "pattern_int": 299,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101100",
+      "label_id": 14,
+      "label_name": "lung_lower_lobe_right",
+      "pattern_int": 300,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101101",
+      "label_id": 16,
+      "label_name": "trachea",
+      "pattern_int": 301,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101110",
+      "label_id": 12,
+      "label_name": "lung_upper_lobe_right",
+      "pattern_int": 302,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100101111",
+      "label_id": 13,
+      "label_name": "lung_middle_lobe_right",
+      "pattern_int": 303,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100110000",
+      "label_id": 51,
+      "label_name": "heart",
+      "pattern_int": 304,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110001",
+      "label_id": 52,
+      "label_name": "aorta",
+      "pattern_int": 305,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110010",
+      "label_id": 53,
+      "label_name": "pulmonary_vein",
+      "pattern_int": 306,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110011",
+      "label_id": 54,
+      "label_name": "brachiocephalic_trunk",
+      "pattern_int": 307,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110100",
+      "label_id": 61,
+      "label_name": "atrial_appendage_left",
+      "pattern_int": 308,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110101",
+      "label_id": 62,
+      "label_name": "superior_vena_cava",
+      "pattern_int": 309,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110110",
+      "label_id": 63,
+      "label_name": "inferior_vena_cava",
+      "pattern_int": 310,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100110111",
+      "label_id": 64,
+      "label_name": "portal_vein_and_splenic_vein",
+      "pattern_int": 311,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "100111000",
+      "label_id": 51,
+      "label_name": "heart",
+      "pattern_int": 312,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111001",
+      "label_id": 52,
+      "label_name": "aorta",
+      "pattern_int": 313,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111010",
+      "label_id": 53,
+      "label_name": "pulmonary_vein",
+      "pattern_int": 314,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111011",
+      "label_id": 54,
+      "label_name": "brachiocephalic_trunk",
+      "pattern_int": 315,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111100",
+      "label_id": 61,
+      "label_name": "atrial_appendage_left",
+      "pattern_int": 316,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111101",
+      "label_id": 62,
+      "label_name": "superior_vena_cava",
+      "pattern_int": 317,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111110",
+      "label_id": 63,
+      "label_name": "inferior_vena_cava",
+      "pattern_int": 318,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "100111111",
+      "label_id": 64,
+      "label_name": "portal_vein_and_splenic_vein",
+      "pattern_int": 319,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101000000",
+      "label_id": 55,
+      "label_name": "subclavian_artery_right",
+      "pattern_int": 320,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000001",
+      "label_id": 56,
+      "label_name": "subclavian_artery_left",
+      "pattern_int": 321,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000010",
+      "label_id": 57,
+      "label_name": "common_carotid_artery_right",
+      "pattern_int": 322,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000011",
+      "label_id": 58,
+      "label_name": "common_carotid_artery_left",
+      "pattern_int": 323,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000100",
+      "label_id": 59,
+      "label_name": "brachiocephalic_vein_left",
+      "pattern_int": 324,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000101",
+      "label_id": 60,
+      "label_name": "brachiocephalic_vein_right",
+      "pattern_int": 325,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000110",
+      "label_id": 65,
+      "label_name": "iliac_artery_left",
+      "pattern_int": 326,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101000111",
+      "label_id": 66,
+      "label_name": "iliac_artery_right",
+      "pattern_int": 327,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101001000",
+      "label_id": 67,
+      "label_name": "iliac_vena_left",
+      "pattern_int": 328,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101001001",
+      "label_id": 68,
+      "label_name": "iliac_vena_right",
+      "pattern_int": 329,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101001010",
+      "label_id": 57,
+      "label_name": "common_carotid_artery_right",
+      "pattern_int": 330,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101001011",
+      "label_id": 58,
+      "label_name": "common_carotid_artery_left",
+      "pattern_int": 331,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101001100",
+      "label_id": 59,
+      "label_name": "brachiocephalic_vein_left",
+      "pattern_int": 332,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101001101",
+      "label_id": 60,
+      "label_name": "brachiocephalic_vein_right",
+      "pattern_int": 333,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101001110",
+      "label_id": 65,
+      "label_name": "iliac_artery_left",
+      "pattern_int": 334,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101001111",
+      "label_id": 66,
+      "label_name": "iliac_artery_right",
+      "pattern_int": 335,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101010000",
+      "label_id": 17,
+      "label_name": "thyroid_gland",
+      "pattern_int": 336,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101010001",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 337,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101010010",
+      "label_id": 91,
+      "label_name": "skull",
+      "pattern_int": 338,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101010011",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 339,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101010100",
+      "label_id": 17,
+      "label_name": "thyroid_gland",
+      "pattern_int": 340,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101010101",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 341,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101010110",
+      "label_id": 91,
+      "label_name": "skull",
+      "pattern_int": 342,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101010111",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 343,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011000",
+      "label_id": 17,
+      "label_name": "thyroid_gland",
+      "pattern_int": 344,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011001",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 345,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011010",
+      "label_id": 91,
+      "label_name": "skull",
+      "pattern_int": 346,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011011",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 347,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011100",
+      "label_id": 17,
+      "label_name": "thyroid_gland",
+      "pattern_int": 348,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011101",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 349,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011110",
+      "label_id": 91,
+      "label_name": "skull",
+      "pattern_int": 350,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101011111",
+      "label_id": 90,
+      "label_name": "brain",
+      "pattern_int": 351,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101100000",
+      "label_id": 50,
+      "label_name": "vertebrae_C1",
+      "pattern_int": 352,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100001",
+      "label_id": 49,
+      "label_name": "vertebrae_C2",
+      "pattern_int": 353,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100010",
+      "label_id": 48,
+      "label_name": "vertebrae_C3",
+      "pattern_int": 354,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100011",
+      "label_id": 47,
+      "label_name": "vertebrae_C4",
+      "pattern_int": 355,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100100",
+      "label_id": 46,
+      "label_name": "vertebrae_C5",
+      "pattern_int": 356,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100101",
+      "label_id": 45,
+      "label_name": "vertebrae_C6",
+      "pattern_int": 357,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100110",
+      "label_id": 44,
+      "label_name": "vertebrae_C7",
+      "pattern_int": 358,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101100111",
+      "label_id": 79,
+      "label_name": "spinal_cord",
+      "pattern_int": 359,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101101000",
+      "label_id": 50,
+      "label_name": "vertebrae_C1",
+      "pattern_int": 360,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101001",
+      "label_id": 49,
+      "label_name": "vertebrae_C2",
+      "pattern_int": 361,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101010",
+      "label_id": 48,
+      "label_name": "vertebrae_C3",
+      "pattern_int": 362,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101011",
+      "label_id": 47,
+      "label_name": "vertebrae_C4",
+      "pattern_int": 363,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101100",
+      "label_id": 46,
+      "label_name": "vertebrae_C5",
+      "pattern_int": 364,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101101",
+      "label_id": 45,
+      "label_name": "vertebrae_C6",
+      "pattern_int": 365,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101110",
+      "label_id": 44,
+      "label_name": "vertebrae_C7",
+      "pattern_int": 366,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101101111",
+      "label_id": 79,
+      "label_name": "spinal_cord",
+      "pattern_int": 367,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101110000",
+      "label_id": 43,
+      "label_name": "vertebrae_T1",
+      "pattern_int": 368,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110001",
+      "label_id": 42,
+      "label_name": "vertebrae_T2",
+      "pattern_int": 369,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110010",
+      "label_id": 41,
+      "label_name": "vertebrae_T3",
+      "pattern_int": 370,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110011",
+      "label_id": 40,
+      "label_name": "vertebrae_T4",
+      "pattern_int": 371,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110100",
+      "label_id": 39,
+      "label_name": "vertebrae_T5",
+      "pattern_int": 372,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110101",
+      "label_id": 38,
+      "label_name": "vertebrae_T6",
+      "pattern_int": 373,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110110",
+      "label_id": 37,
+      "label_name": "vertebrae_T7",
+      "pattern_int": 374,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101110111",
+      "label_id": 36,
+      "label_name": "vertebrae_T8",
+      "pattern_int": 375,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101111000",
+      "label_id": 35,
+      "label_name": "vertebrae_T9",
+      "pattern_int": 376,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101111001",
+      "label_id": 34,
+      "label_name": "vertebrae_T10",
+      "pattern_int": 377,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101111010",
+      "label_id": 33,
+      "label_name": "vertebrae_T11",
+      "pattern_int": 378,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101111011",
+      "label_id": 32,
+      "label_name": "vertebrae_T12",
+      "pattern_int": 379,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "101111100",
+      "label_id": 35,
+      "label_name": "vertebrae_T9",
+      "pattern_int": 380,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101111101",
+      "label_id": 34,
+      "label_name": "vertebrae_T10",
+      "pattern_int": 381,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101111110",
+      "label_id": 33,
+      "label_name": "vertebrae_T11",
+      "pattern_int": 382,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "101111111",
+      "label_id": 32,
+      "label_name": "vertebrae_T12",
+      "pattern_int": 383,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110000000",
+      "label_id": 31,
+      "label_name": "vertebrae_L1",
+      "pattern_int": 384,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000001",
+      "label_id": 30,
+      "label_name": "vertebrae_L2",
+      "pattern_int": 385,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000010",
+      "label_id": 29,
+      "label_name": "vertebrae_L3",
+      "pattern_int": 386,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000011",
+      "label_id": 28,
+      "label_name": "vertebrae_L4",
+      "pattern_int": 387,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000100",
+      "label_id": 27,
+      "label_name": "vertebrae_L5",
+      "pattern_int": 388,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000101",
+      "label_id": 26,
+      "label_name": "vertebrae_S1",
+      "pattern_int": 389,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000110",
+      "label_id": 25,
+      "label_name": "sacrum",
+      "pattern_int": 390,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110000111",
+      "label_id": 25,
+      "label_name": "sacrum",
+      "pattern_int": 391,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001000",
+      "label_id": 31,
+      "label_name": "vertebrae_L1",
+      "pattern_int": 392,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001001",
+      "label_id": 30,
+      "label_name": "vertebrae_L2",
+      "pattern_int": 393,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001010",
+      "label_id": 29,
+      "label_name": "vertebrae_L3",
+      "pattern_int": 394,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001011",
+      "label_id": 28,
+      "label_name": "vertebrae_L4",
+      "pattern_int": 395,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001100",
+      "label_id": 27,
+      "label_name": "vertebrae_L5",
+      "pattern_int": 396,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001101",
+      "label_id": 26,
+      "label_name": "vertebrae_S1",
+      "pattern_int": 397,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001110",
+      "label_id": 25,
+      "label_name": "sacrum",
+      "pattern_int": 398,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110001111",
+      "label_id": 25,
+      "label_name": "sacrum",
+      "pattern_int": 399,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110010000",
+      "label_id": 92,
+      "label_name": "rib_left_1",
+      "pattern_int": 400,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010001",
+      "label_id": 93,
+      "label_name": "rib_left_2",
+      "pattern_int": 401,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010010",
+      "label_id": 94,
+      "label_name": "rib_left_3",
+      "pattern_int": 402,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010011",
+      "label_id": 95,
+      "label_name": "rib_left_4",
+      "pattern_int": 403,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010100",
+      "label_id": 96,
+      "label_name": "rib_left_5",
+      "pattern_int": 404,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010101",
+      "label_id": 97,
+      "label_name": "rib_left_6",
+      "pattern_int": 405,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010110",
+      "label_id": 98,
+      "label_name": "rib_left_7",
+      "pattern_int": 406,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110010111",
+      "label_id": 99,
+      "label_name": "rib_left_8",
+      "pattern_int": 407,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110011000",
+      "label_id": 100,
+      "label_name": "rib_left_9",
+      "pattern_int": 408,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110011001",
+      "label_id": 101,
+      "label_name": "rib_left_10",
+      "pattern_int": 409,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110011010",
+      "label_id": 102,
+      "label_name": "rib_left_11",
+      "pattern_int": 410,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110011011",
+      "label_id": 103,
+      "label_name": "rib_left_12",
+      "pattern_int": 411,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110011100",
+      "label_id": 96,
+      "label_name": "rib_left_5",
+      "pattern_int": 412,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110011101",
+      "label_id": 97,
+      "label_name": "rib_left_6",
+      "pattern_int": 413,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110011110",
+      "label_id": 98,
+      "label_name": "rib_left_7",
+      "pattern_int": 414,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110011111",
+      "label_id": 99,
+      "label_name": "rib_left_8",
+      "pattern_int": 415,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110100000",
+      "label_id": 104,
+      "label_name": "rib_right_1",
+      "pattern_int": 416,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100001",
+      "label_id": 105,
+      "label_name": "rib_right_2",
+      "pattern_int": 417,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100010",
+      "label_id": 106,
+      "label_name": "rib_right_3",
+      "pattern_int": 418,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100011",
+      "label_id": 107,
+      "label_name": "rib_right_4",
+      "pattern_int": 419,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100100",
+      "label_id": 108,
+      "label_name": "rib_right_5",
+      "pattern_int": 420,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100101",
+      "label_id": 109,
+      "label_name": "rib_right_6",
+      "pattern_int": 421,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100110",
+      "label_id": 110,
+      "label_name": "rib_right_7",
+      "pattern_int": 422,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110100111",
+      "label_id": 111,
+      "label_name": "rib_right_8",
+      "pattern_int": 423,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101000",
+      "label_id": 112,
+      "label_name": "rib_right_9",
+      "pattern_int": 424,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101001",
+      "label_id": 113,
+      "label_name": "rib_right_10",
+      "pattern_int": 425,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101010",
+      "label_id": 114,
+      "label_name": "rib_right_11",
+      "pattern_int": 426,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101011",
+      "label_id": 115,
+      "label_name": "rib_right_12",
+      "pattern_int": 427,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101100",
+      "label_id": 116,
+      "label_name": "sternum",
+      "pattern_int": 428,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101101",
+      "label_id": 117,
+      "label_name": "costal_cartilages",
+      "pattern_int": 429,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110101110",
+      "label_id": 110,
+      "label_name": "rib_right_7",
+      "pattern_int": 430,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110101111",
+      "label_id": 111,
+      "label_name": "rib_right_8",
+      "pattern_int": 431,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110110000",
+      "label_id": 69,
+      "label_name": "humerus_left",
+      "pattern_int": 432,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110001",
+      "label_id": 70,
+      "label_name": "humerus_right",
+      "pattern_int": 433,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110010",
+      "label_id": 71,
+      "label_name": "scapula_left",
+      "pattern_int": 434,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110011",
+      "label_id": 72,
+      "label_name": "scapula_right",
+      "pattern_int": 435,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110100",
+      "label_id": 73,
+      "label_name": "clavicula_left",
+      "pattern_int": 436,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110101",
+      "label_id": 74,
+      "label_name": "clavicula_right",
+      "pattern_int": 437,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "110110110",
+      "label_id": 71,
+      "label_name": "scapula_left",
+      "pattern_int": 438,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110110111",
+      "label_id": 72,
+      "label_name": "scapula_right",
+      "pattern_int": 439,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111000",
+      "label_id": 69,
+      "label_name": "humerus_left",
+      "pattern_int": 440,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111001",
+      "label_id": 70,
+      "label_name": "humerus_right",
+      "pattern_int": 441,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111010",
+      "label_id": 71,
+      "label_name": "scapula_left",
+      "pattern_int": 442,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111011",
+      "label_id": 72,
+      "label_name": "scapula_right",
+      "pattern_int": 443,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111100",
+      "label_id": 73,
+      "label_name": "clavicula_left",
+      "pattern_int": 444,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111101",
+      "label_id": 74,
+      "label_name": "clavicula_right",
+      "pattern_int": 445,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111110",
+      "label_id": 71,
+      "label_name": "scapula_left",
+      "pattern_int": 446,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "110111111",
+      "label_id": 72,
+      "label_name": "scapula_right",
+      "pattern_int": 447,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111000000",
+      "label_id": 75,
+      "label_name": "femur_left",
+      "pattern_int": 448,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111000001",
+      "label_id": 76,
+      "label_name": "femur_right",
+      "pattern_int": 449,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111000010",
+      "label_id": 77,
+      "label_name": "hip_left",
+      "pattern_int": 450,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111000011",
+      "label_id": 78,
+      "label_name": "hip_right",
+      "pattern_int": 451,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111000100",
+      "label_id": 75,
+      "label_name": "femur_left",
+      "pattern_int": 452,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111000101",
+      "label_id": 76,
+      "label_name": "femur_right",
+      "pattern_int": 453,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111000110",
+      "label_id": 77,
+      "label_name": "hip_left",
+      "pattern_int": 454,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111000111",
+      "label_id": 78,
+      "label_name": "hip_right",
+      "pattern_int": 455,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001000",
+      "label_id": 75,
+      "label_name": "femur_left",
+      "pattern_int": 456,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001001",
+      "label_id": 76,
+      "label_name": "femur_right",
+      "pattern_int": 457,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001010",
+      "label_id": 77,
+      "label_name": "hip_left",
+      "pattern_int": 458,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001011",
+      "label_id": 78,
+      "label_name": "hip_right",
+      "pattern_int": 459,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001100",
+      "label_id": 75,
+      "label_name": "femur_left",
+      "pattern_int": 460,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001101",
+      "label_id": 76,
+      "label_name": "femur_right",
+      "pattern_int": 461,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001110",
+      "label_id": 77,
+      "label_name": "hip_left",
+      "pattern_int": 462,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111001111",
+      "label_id": 78,
+      "label_name": "hip_right",
+      "pattern_int": 463,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111010000",
+      "label_id": 80,
+      "label_name": "gluteus_maximus_left",
+      "pattern_int": 464,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010001",
+      "label_id": 81,
+      "label_name": "gluteus_maximus_right",
+      "pattern_int": 465,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010010",
+      "label_id": 82,
+      "label_name": "gluteus_medius_left",
+      "pattern_int": 466,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010011",
+      "label_id": 83,
+      "label_name": "gluteus_medius_right",
+      "pattern_int": 467,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010100",
+      "label_id": 84,
+      "label_name": "gluteus_minimus_left",
+      "pattern_int": 468,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010101",
+      "label_id": 85,
+      "label_name": "gluteus_minimus_right",
+      "pattern_int": 469,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111010110",
+      "label_id": 82,
+      "label_name": "gluteus_medius_left",
+      "pattern_int": 470,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111010111",
+      "label_id": 83,
+      "label_name": "gluteus_medius_right",
+      "pattern_int": 471,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011000",
+      "label_id": 80,
+      "label_name": "gluteus_maximus_left",
+      "pattern_int": 472,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011001",
+      "label_id": 81,
+      "label_name": "gluteus_maximus_right",
+      "pattern_int": 473,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011010",
+      "label_id": 82,
+      "label_name": "gluteus_medius_left",
+      "pattern_int": 474,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011011",
+      "label_id": 83,
+      "label_name": "gluteus_medius_right",
+      "pattern_int": 475,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011100",
+      "label_id": 84,
+      "label_name": "gluteus_minimus_left",
+      "pattern_int": 476,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011101",
+      "label_id": 85,
+      "label_name": "gluteus_minimus_right",
+      "pattern_int": 477,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011110",
+      "label_id": 82,
+      "label_name": "gluteus_medius_left",
+      "pattern_int": 478,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111011111",
+      "label_id": 83,
+      "label_name": "gluteus_medius_right",
+      "pattern_int": 479,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111100000",
+      "label_id": 86,
+      "label_name": "autochthon_left",
+      "pattern_int": 480,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111100001",
+      "label_id": 87,
+      "label_name": "autochthon_right",
+      "pattern_int": 481,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111100010",
+      "label_id": 88,
+      "label_name": "iliopsoas_left",
+      "pattern_int": 482,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111100011",
+      "label_id": 89,
+      "label_name": "iliopsoas_right",
+      "pattern_int": 483,
+      "status": "valid_direct_lookup"
+    },
+    {
+      "bits": "111100100",
+      "label_id": 86,
+      "label_name": "autochthon_left",
+      "pattern_int": 484,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111100101",
+      "label_id": 87,
+      "label_name": "autochthon_right",
+      "pattern_int": 485,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111100110",
+      "label_id": 88,
+      "label_name": "iliopsoas_left",
+      "pattern_int": 486,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111100111",
+      "label_id": 89,
+      "label_name": "iliopsoas_right",
+      "pattern_int": 487,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101000",
+      "label_id": 86,
+      "label_name": "autochthon_left",
+      "pattern_int": 488,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101001",
+      "label_id": 87,
+      "label_name": "autochthon_right",
+      "pattern_int": 489,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101010",
+      "label_id": 88,
+      "label_name": "iliopsoas_left",
+      "pattern_int": 490,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101011",
+      "label_id": 89,
+      "label_name": "iliopsoas_right",
+      "pattern_int": 491,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101100",
+      "label_id": 86,
+      "label_name": "autochthon_left",
+      "pattern_int": 492,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101101",
+      "label_id": 87,
+      "label_name": "autochthon_right",
+      "pattern_int": 493,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101110",
+      "label_id": 88,
+      "label_name": "iliopsoas_left",
+      "pattern_int": 494,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111101111",
+      "label_id": 89,
+      "label_name": "iliopsoas_right",
+      "pattern_int": 495,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110000",
+      "label_id": 43,
+      "label_name": "vertebrae_T1",
+      "pattern_int": 496,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110001",
+      "label_id": 42,
+      "label_name": "vertebrae_T2",
+      "pattern_int": 497,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110010",
+      "label_id": 41,
+      "label_name": "vertebrae_T3",
+      "pattern_int": 498,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110011",
+      "label_id": 40,
+      "label_name": "vertebrae_T4",
+      "pattern_int": 499,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110100",
+      "label_id": 39,
+      "label_name": "vertebrae_T5",
+      "pattern_int": 500,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110101",
+      "label_id": 38,
+      "label_name": "vertebrae_T6",
+      "pattern_int": 501,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110110",
+      "label_id": 37,
+      "label_name": "vertebrae_T7",
+      "pattern_int": 502,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111110111",
+      "label_id": 36,
+      "label_name": "vertebrae_T8",
+      "pattern_int": 503,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111000",
+      "label_id": 35,
+      "label_name": "vertebrae_T9",
+      "pattern_int": 504,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111001",
+      "label_id": 34,
+      "label_name": "vertebrae_T10",
+      "pattern_int": 505,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111010",
+      "label_id": 33,
+      "label_name": "vertebrae_T11",
+      "pattern_int": 506,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111011",
+      "label_id": 32,
+      "label_name": "vertebrae_T12",
+      "pattern_int": 507,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111100",
+      "label_id": 35,
+      "label_name": "vertebrae_T9",
+      "pattern_int": 508,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111101",
+      "label_id": 34,
+      "label_name": "vertebrae_T10",
+      "pattern_int": 509,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111110",
+      "label_id": 33,
+      "label_name": "vertebrae_T11",
+      "pattern_int": 510,
+      "status": "invalid_repaired"
+    },
+    {
+      "bits": "111111111",
+      "label_id": 32,
+      "label_name": "vertebrae_T12",
+      "pattern_int": 511,
+      "status": "invalid_repaired"
+    }
+  ],
+  "threshold": 0.5,
+  "tie_break": "lower_label_id"
+}

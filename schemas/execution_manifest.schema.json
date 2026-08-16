@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/benxiang-onlion/HBC-Net/schemas/execution_manifest.schema.json",
+  "title": "HBC-Net execution manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "created_utc",
+    "source",
+    "artifacts",
+    "training_configuration",
+    "decoding_configuration",
+    "checkpoint"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "experiment_id": {"type": "string", "minLength": 1},
+    "created_utc": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "required": ["commit", "clean_worktree"],
+      "properties": {
+        "commit": {"type": ["string", "null"]},
+        "clean_worktree": {"type": ["boolean", "null"]},
+        "remote": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "training_configuration": {"type": "object"},
+    "decoding_configuration": {"type": "object"},
+    "checkpoint": {
+      "allOf": [
+        {"$ref": "#/$defs/artifact"},
+        {
+          "type": "object",
+          "required": ["epoch"],
+          "properties": {"epoch": {"type": "integer", "minimum": 1}}
+        }
+      ]
+    },
+    "predictions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "evaluator": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["role", "path", "sha256", "bytes"],
+      "properties": {
+        "role": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

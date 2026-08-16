@@ -1,0 +1,37 @@
+schema_version: "1.0"
+experiment_id: totalseg117_categorical_umamba_reference
+status: AUTHOR_COMPLETION_REQUIRED
+shared_protocol:
+  split: same_as_hbc
+  preprocessing: same_as_hbc
+  encoder_family: U-Mamba
+  encoder_plan: same_six_scale_plan_as_hbc
+  target_spacing_mm: [1.5, 1.5, 1.5]
+  patch_size: [128, 160, 160]
+  batch_size: 2
+  training_epochs: 1000
+  train_iterations_per_epoch: 100
+  validation_iterations_per_epoch: 10
+  left_right_mirroring: false
+  deep_supervision: false
+  test_checkpoint_convention: fixed_final_epoch_1000
+  sliding_window_tile_step: 0.5
+  gaussian_weighting: true
+  inference_mirroring: false
+formulation:
+  decoder: flat_single_path
+  output: 118_way_softmax
+  semantic_decision: argmax
+  exact_loss_implementation: AUTHOR_REQUIRED
+  ignore_label_behavior: AUTHOR_REQUIRED
+  empty_target_behavior: AUTHOR_REQUIRED
+  parameter_count: AUTHOR_REQUIRED
+artifacts:
+  source_commit: AUTHOR_REQUIRED
+  architecture_config_sha256: AUTHOR_REQUIRED
+  checkpoint_path: AUTHOR_REQUIRED
+  checkpoint_sha256: AUTHOR_REQUIRED
+  prediction_manifest: AUTHOR_REQUIRED
+  evaluator_commit: AUTHOR_REQUIRED
+reported_overall_dice_percent: 84.23
+interpretation: Complete-pipeline reference, not a code-only ablation.

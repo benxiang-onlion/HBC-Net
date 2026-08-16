@@ -1,0 +1,640 @@
+{
+  "background_label": 0,
+  "canonical_csv_sha256": "24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f",
+  "group_descriptions": {
+    "0": "Abdominal solid organs, glands, and renal cysts",
+    "1": "Gastrointestinal and pelvic hollow organs",
+    "10": "Right ribs, sternum, and costal cartilages",
+    "11": "Shoulder girdle and upper limb bones",
+    "12": "Pelvic and lower limb bones",
+    "13": "Gluteal muscles",
+    "14": "Deep trunk and hip flexor muscles",
+    "15": "Reserved group",
+    "2": "Lung lobes and central airway",
+    "3": "Heart and central cardiovascular structures",
+    "4": "Paired peripheral arteries and veins",
+    "5": "Head-neck and CNS-related structures",
+    "6": "Cervical vertebrae and spinal cord",
+    "7": "Thoracic vertebrae",
+    "8": "Lumbar vertebrae, S1, and sacrum",
+    "9": "Left ribs"
+  },
+  "group_encoding": "binary",
+  "group_names": {
+    "0": "abdominal_solid_organs",
+    "1": "gastrointestinal_pelvic_hollow_organs",
+    "10": "right_ribs_anterior_cage",
+    "11": "shoulder_upper_limb_bones",
+    "12": "pelvic_lower_limb_bones",
+    "13": "gluteal_muscles",
+    "14": "deep_trunk_hip_flexor_muscles",
+    "15": "reserved",
+    "2": "lung_lobes_airway",
+    "3": "central_cardiovascular",
+    "4": "paired_peripheral_vessels",
+    "5": "head_neck_cns",
+    "6": "cervical_spine_spinal_cord",
+    "7": "thoracic_spine",
+    "8": "lumbar_sacral_spine",
+    "9": "left_ribs"
+  },
+  "ignore_label": -1,
+  "inner_encoding": "binary",
+  "label_codes": {
+    "0": {
+      "group": 0,
+      "inner": 0,
+      "name": "background"
+    },
+    "1": {
+      "group": 0,
+      "inner": 0,
+      "name": "spleen"
+    },
+    "10": {
+      "group": 2,
+      "inner": 0,
+      "name": "lung_upper_lobe_left"
+    },
+    "100": {
+      "group": 9,
+      "inner": 8,
+      "name": "rib_left_9"
+    },
+    "101": {
+      "group": 9,
+      "inner": 9,
+      "name": "rib_left_10"
+    },
+    "102": {
+      "group": 9,
+      "inner": 10,
+      "name": "rib_left_11"
+    },
+    "103": {
+      "group": 9,
+      "inner": 11,
+      "name": "rib_left_12"
+    },
+    "104": {
+      "group": 10,
+      "inner": 0,
+      "name": "rib_right_1"
+    },
+    "105": {
+      "group": 10,
+      "inner": 1,
+      "name": "rib_right_2"
+    },
+    "106": {
+      "group": 10,
+      "inner": 2,
+      "name": "rib_right_3"
+    },
+    "107": {
+      "group": 10,
+      "inner": 3,
+      "name": "rib_right_4"
+    },
+    "108": {
+      "group": 10,
+      "inner": 4,
+      "name": "rib_right_5"
+    },
+    "109": {
+      "group": 10,
+      "inner": 5,
+      "name": "rib_right_6"
+    },
+    "11": {
+      "group": 2,
+      "inner": 1,
+      "name": "lung_lower_lobe_left"
+    },
+    "110": {
+      "group": 10,
+      "inner": 6,
+      "name": "rib_right_7"
+    },
+    "111": {
+      "group": 10,
+      "inner": 7,
+      "name": "rib_right_8"
+    },
+    "112": {
+      "group": 10,
+      "inner": 8,
+      "name": "rib_right_9"
+    },
+    "113": {
+      "group": 10,
+      "inner": 9,
+      "name": "rib_right_10"
+    },
+    "114": {
+      "group": 10,
+      "inner": 10,
+      "name": "rib_right_11"
+    },
+    "115": {
+      "group": 10,
+      "inner": 11,
+      "name": "rib_right_12"
+    },
+    "116": {
+      "group": 10,
+      "inner": 12,
+      "name": "sternum"
+    },
+    "117": {
+      "group": 10,
+      "inner": 13,
+      "name": "costal_cartilages"
+    },
+    "12": {
+      "group": 2,
+      "inner": 2,
+      "name": "lung_upper_lobe_right"
+    },
+    "13": {
+      "group": 2,
+      "inner": 3,
+      "name": "lung_middle_lobe_right"
+    },
+    "14": {
+      "group": 2,
+      "inner": 4,
+      "name": "lung_lower_lobe_right"
+    },
+    "15": {
+      "group": 1,
+      "inner": 6,
+      "name": "esophagus"
+    },
+    "16": {
+      "group": 2,
+      "inner": 5,
+      "name": "trachea"
+    },
+    "17": {
+      "group": 5,
+      "inner": 0,
+      "name": "thyroid_gland"
+    },
+    "18": {
+      "group": 1,
+      "inner": 1,
+      "name": "small_bowel"
+    },
+    "19": {
+      "group": 1,
+      "inner": 2,
+      "name": "duodenum"
+    },
+    "2": {
+      "group": 0,
+      "inner": 1,
+      "name": "kidney_right"
+    },
+    "20": {
+      "group": 1,
+      "inner": 3,
+      "name": "colon"
+    },
+    "21": {
+      "group": 1,
+      "inner": 4,
+      "name": "urinary_bladder"
+    },
+    "22": {
+      "group": 1,
+      "inner": 5,
+      "name": "prostate"
+    },
+    "23": {
+      "group": 0,
+      "inner": 8,
+      "name": "kidney_cyst_left"
+    },
+    "24": {
+      "group": 0,
+      "inner": 9,
+      "name": "kidney_cyst_right"
+    },
+    "25": {
+      "group": 8,
+      "inner": 6,
+      "name": "sacrum"
+    },
+    "26": {
+      "group": 8,
+      "inner": 5,
+      "name": "vertebrae_S1"
+    },
+    "27": {
+      "group": 8,
+      "inner": 4,
+      "name": "vertebrae_L5"
+    },
+    "28": {
+      "group": 8,
+      "inner": 3,
+      "name": "vertebrae_L4"
+    },
+    "29": {
+      "group": 8,
+      "inner": 2,
+      "name": "vertebrae_L3"
+    },
+    "3": {
+      "group": 0,
+      "inner": 2,
+      "name": "kidney_left"
+    },
+    "30": {
+      "group": 8,
+      "inner": 1,
+      "name": "vertebrae_L2"
+    },
+    "31": {
+      "group": 8,
+      "inner": 0,
+      "name": "vertebrae_L1"
+    },
+    "32": {
+      "group": 7,
+      "inner": 11,
+      "name": "vertebrae_T12"
+    },
+    "33": {
+      "group": 7,
+      "inner": 10,
+      "name": "vertebrae_T11"
+    },
+    "34": {
+      "group": 7,
+      "inner": 9,
+      "name": "vertebrae_T10"
+    },
+    "35": {
+      "group": 7,
+      "inner": 8,
+      "name": "vertebrae_T9"
+    },
+    "36": {
+      "group": 7,
+      "inner": 7,
+      "name": "vertebrae_T8"
+    },
+    "37": {
+      "group": 7,
+      "inner": 6,
+      "name": "vertebrae_T7"
+    },
+    "38": {
+      "group": 7,
+      "inner": 5,
+      "name": "vertebrae_T6"
+    },
+    "39": {
+      "group": 7,
+      "inner": 4,
+      "name": "vertebrae_T5"
+    },
+    "4": {
+      "group": 0,
+      "inner": 3,
+      "name": "gallbladder"
+    },
+    "40": {
+      "group": 7,
+      "inner": 3,
+      "name": "vertebrae_T4"
+    },
+    "41": {
+      "group": 7,
+      "inner": 2,
+      "name": "vertebrae_T3"
+    },
+    "42": {
+      "group": 7,
+      "inner": 1,
+      "name": "vertebrae_T2"
+    },
+    "43": {
+      "group": 7,
+      "inner": 0,
+      "name": "vertebrae_T1"
+    },
+    "44": {
+      "group": 6,
+      "inner": 6,
+      "name": "vertebrae_C7"
+    },
+    "45": {
+      "group": 6,
+      "inner": 5,
+      "name": "vertebrae_C6"
+    },
+    "46": {
+      "group": 6,
+      "inner": 4,
+      "name": "vertebrae_C5"
+    },
+    "47": {
+      "group": 6,
+      "inner": 3,
+      "name": "vertebrae_C4"
+    },
+    "48": {
+      "group": 6,
+      "inner": 2,
+      "name": "vertebrae_C3"
+    },
+    "49": {
+      "group": 6,
+      "inner": 1,
+      "name": "vertebrae_C2"
+    },
+    "5": {
+      "group": 0,
+      "inner": 4,
+      "name": "liver"
+    },
+    "50": {
+      "group": 6,
+      "inner": 0,
+      "name": "vertebrae_C1"
+    },
+    "51": {
+      "group": 3,
+      "inner": 0,
+      "name": "heart"
+    },
+    "52": {
+      "group": 3,
+      "inner": 1,
+      "name": "aorta"
+    },
+    "53": {
+      "group": 3,
+      "inner": 2,
+      "name": "pulmonary_vein"
+    },
+    "54": {
+      "group": 3,
+      "inner": 3,
+      "name": "brachiocephalic_trunk"
+    },
+    "55": {
+      "group": 4,
+      "inner": 0,
+      "name": "subclavian_artery_right"
+    },
+    "56": {
+      "group": 4,
+      "inner": 1,
+      "name": "subclavian_artery_left"
+    },
+    "57": {
+      "group": 4,
+      "inner": 2,
+      "name": "common_carotid_artery_right"
+    },
+    "58": {
+      "group": 4,
+      "inner": 3,
+      "name": "common_carotid_artery_left"
+    },
+    "59": {
+      "group": 4,
+      "inner": 4,
+      "name": "brachiocephalic_vein_left"
+    },
+    "6": {
+      "group": 1,
+      "inner": 0,
+      "name": "stomach"
+    },
+    "60": {
+      "group": 4,
+      "inner": 5,
+      "name": "brachiocephalic_vein_right"
+    },
+    "61": {
+      "group": 3,
+      "inner": 4,
+      "name": "atrial_appendage_left"
+    },
+    "62": {
+      "group": 3,
+      "inner": 5,
+      "name": "superior_vena_cava"
+    },
+    "63": {
+      "group": 3,
+      "inner": 6,
+      "name": "inferior_vena_cava"
+    },
+    "64": {
+      "group": 3,
+      "inner": 7,
+      "name": "portal_vein_and_splenic_vein"
+    },
+    "65": {
+      "group": 4,
+      "inner": 6,
+      "name": "iliac_artery_left"
+    },
+    "66": {
+      "group": 4,
+      "inner": 7,
+      "name": "iliac_artery_right"
+    },
+    "67": {
+      "group": 4,
+      "inner": 8,
+      "name": "iliac_vena_left"
+    },
+    "68": {
+      "group": 4,
+      "inner": 9,
+      "name": "iliac_vena_right"
+    },
+    "69": {
+      "group": 11,
+      "inner": 0,
+      "name": "humerus_left"
+    },
+    "7": {
+      "group": 0,
+      "inner": 5,
+      "name": "pancreas"
+    },
+    "70": {
+      "group": 11,
+      "inner": 1,
+      "name": "humerus_right"
+    },
+    "71": {
+      "group": 11,
+      "inner": 2,
+      "name": "scapula_left"
+    },
+    "72": {
+      "group": 11,
+      "inner": 3,
+      "name": "scapula_right"
+    },
+    "73": {
+      "group": 11,
+      "inner": 4,
+      "name": "clavicula_left"
+    },
+    "74": {
+      "group": 11,
+      "inner": 5,
+      "name": "clavicula_right"
+    },
+    "75": {
+      "group": 12,
+      "inner": 0,
+      "name": "femur_left"
+    },
+    "76": {
+      "group": 12,
+      "inner": 1,
+      "name": "femur_right"
+    },
+    "77": {
+      "group": 12,
+      "inner": 2,
+      "name": "hip_left"
+    },
+    "78": {
+      "group": 12,
+      "inner": 3,
+      "name": "hip_right"
+    },
+    "79": {
+      "group": 6,
+      "inner": 7,
+      "name": "spinal_cord"
+    },
+    "8": {
+      "group": 0,
+      "inner": 6,
+      "name": "adrenal_gland_right"
+    },
+    "80": {
+      "group": 13,
+      "inner": 0,
+      "name": "gluteus_maximus_left"
+    },
+    "81": {
+      "group": 13,
+      "inner": 1,
+      "name": "gluteus_maximus_right"
+    },
+    "82": {
+      "group": 13,
+      "inner": 2,
+      "name": "gluteus_medius_left"
+    },
+    "83": {
+      "group": 13,
+      "inner": 3,
+      "name": "gluteus_medius_right"
+    },
+    "84": {
+      "group": 13,
+      "inner": 4,
+      "name": "gluteus_minimus_left"
+    },
+    "85": {
+      "group": 13,
+      "inner": 5,
+      "name": "gluteus_minimus_right"
+    },
+    "86": {
+      "group": 14,
+      "inner": 0,
+      "name": "autochthon_left"
+    },
+    "87": {
+      "group": 14,
+      "inner": 1,
+      "name": "autochthon_right"
+    },
+    "88": {
+      "group": 14,
+      "inner": 2,
+      "name": "iliopsoas_left"
+    },
+    "89": {
+      "group": 14,
+      "inner": 3,
+      "name": "iliopsoas_right"
+    },
+    "9": {
+      "group": 0,
+      "inner": 7,
+      "name": "adrenal_gland_left"
+    },
+    "90": {
+      "group": 5,
+      "inner": 1,
+      "name": "brain"
+    },
+    "91": {
+      "group": 5,
+      "inner": 2,
+      "name": "skull"
+    },
+    "92": {
+      "group": 9,
+      "inner": 0,
+      "name": "rib_left_1"
+    },
+    "93": {
+      "group": 9,
+      "inner": 1,
+      "name": "rib_left_2"
+    },
+    "94": {
+      "group": 9,
+      "inner": 2,
+      "name": "rib_left_3"
+    },
+    "95": {
+      "group": 9,
+      "inner": 3,
+      "name": "rib_left_4"
+    },
+    "96": {
+      "group": 9,
+      "inner": 4,
+      "name": "rib_left_5"
+    },
+    "97": {
+      "group": 9,
+      "inner": 5,
+      "name": "rib_left_6"
+    },
+    "98": {
+      "group": 9,
+      "inner": 6,
+      "name": "rib_left_7"
+    },
+    "99": {
+      "group": 9,
+      "inner": 7,
+      "name": "rib_left_8"
+    }
+  },
+  "num_group_bits": 4,
+  "num_inner_bits": 4,
+  "num_node_bits": 8,
+  "num_total_bits": 9,
+  "task_name": "TotalSegmentator117_HBC_Semantic9_144_OrdinaryBinary"
+}

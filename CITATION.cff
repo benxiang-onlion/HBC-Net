@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "Please cite the HBC-Net manuscript and this software release."
+title: "HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation"
+type: software
+version: 0.1.0
+date-released: 2026-08-16
+repository-code: "https://github.com/benxiang-onlion/HBC-Net"
+authors:
+  - family-names: Jiang
+    given-names: Benxiang
+  - family-names: Liu
+    given-names: Haoyang
+  - family-names: Bu
+    given-names: Mingyang
+  - family-names: Hu
+    given-names: Yiyang
+  - family-names: Zhang
+    given-names: Zequn
+  - family-names: Meng
+    given-names: Yuhan
+  - family-names: Cui
+    given-names: Yunyi
+  - family-names: Sun
+    given-names: Xu
+  - family-names: Zhao
+    given-names: Pei
+  - family-names: Zhao
+    given-names: Sha
+  - family-names: Ma
+    given-names: Zhe
+  - family-names: Mei
+    given-names: Shuang
+preferred-citation:
+  type: article
+  title: "HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation"
+  authors:
+    - family-names: Jiang
+      given-names: Benxiang
+    - family-names: Liu
+      given-names: Haoyang
+    - family-names: Bu
+      given-names: Mingyang
+    - family-names: Hu
+      given-names: Yiyang
+    - family-names: Zhang
+      given-names: Zequn
+    - family-names: Meng
+      given-names: Yuhan
+    - family-names: Cui
+      given-names: Yunyi
+    - family-names: Sun
+      given-names: Xu
+    - family-names: Zhao
+      given-names: Pei
+    - family-names: Zhao
+      given-names: Sha
+    - family-names: Ma
+      given-names: Zhe
+    - family-names: Mei
+      given-names: Shuang
+  journal: Neurocomputing

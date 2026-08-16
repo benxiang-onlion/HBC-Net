@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "provenance": "Values transcribed from the editorially corrected manuscript; this file is not an evaluator output.",
+  "totalsegmentator_v2": {
+    "metric": "reference-present class Dice, percentage",
+    "hbc_net": {
+      "Organs": 85.72,
+      "Vertebrae": 88.95,
+      "Muscles": 93.88,
+      "Ribs": 85.78,
+      "Vessels": 86.2,
+      "Overall": 87.24
+    },
+    "categorical_u_mamba": {
+      "Organs": 84.31,
+      "Vertebrae": 85.89,
+      "Muscles": 82.23,
+      "Ribs": 82.97,
+      "Vessels": 84.59,
+      "Overall": 84.23
+    },
+    "observed_difference": {
+      "Organs": 1.41,
+      "Vertebrae": 3.06,
+      "Muscles": 11.65,
+      "Ribs": 2.81,
+      "Vessels": 1.61,
+      "Overall": 3.01
+    },
+    "interpretation": "Complete-pipeline fixed-run observation; not an isolated binary-code effect and not a seed-level uncertainty estimate."
+  },
+  "amos22_ct": {
+    "mDice_percent": 92.13,
+    "mNSD_percent": 83.67,
+    "status": "author-reported aggregate official-server values; execution record incomplete"
+  }
+}

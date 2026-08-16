@@ -1,0 +1,27 @@
+schema_version: "1.0"
+experiment_id: totalseg117_hbc_semantic9_ordinary_binary
+spatial_inference:
+  implementation: nnU-Net sliding window
+  tile_step_size: 0.5
+  gaussian_weighting: true
+  mirroring: false
+
+decoding:
+  input: nine_sigmoid_probability_maps
+  thresholds: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+  comparator: ge
+  codebook_csv: artifacts/codebooks/hbc_codebook_totalseg117_binary.csv
+  codebook_json: artifacts/codebooks/totalseg117_semantic9_ordinary_codebook.json
+  codebook_sha256: 24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f
+  foreground_zero_is_background: true
+  valid_pattern_strategy: direct_lookup
+  invalid_strategy: group_prioritized_constrained_hamming
+  same_group_preference: true
+  fallback_if_group_unassigned: all_foreground_classes
+  tie_break: lower_label_id
+  output_labels: [0, 117]
+  decoded_cc: true
+  connectivity: 26
+  component_thresholds: artifacts/postprocessing/totalseg117_component_thresholds.yaml
+  component_categories: artifacts/postprocessing/totalseg117_component_categories.csv
+  category_mapping_verification_status: AUTHOR_VERIFY_AGAINST_EXECUTED_DECODER

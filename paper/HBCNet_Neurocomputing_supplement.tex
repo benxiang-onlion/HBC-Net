@@ -1,0 +1,337 @@
+% Editorially corrected supplementary material for Neurocomputing.
+% Ordinary binary is the sole normative encoding in this package.
+% Values labeled "declared" must be verified against archived logs/configuration
+% before submission; no missing AMOS22 execution metadata are inferred.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.75cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,tabularx,array,multirow,makecell}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{float,placeins}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Supplementary material -- HBC-Net}
+\rhead{\thepage}
+\setlength{\headheight}{13pt}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\concat}{\mathbin{\|}}
+\newcommand{\Vplus}{\mathcal{V}^{+}}
+\newcommand{\ind}{\mathbb{I}}
+
+\title{Supplementary Material\\[2mm]\large HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation}
+\author{Benxiang Jiang et al.}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Normative ordinary-binary codebook specification}
+The TotalSegmentator-v2 task contains 117 foreground labels and one background label. The foreground labels are partitioned into $N_g=15$ non-empty ordered groups, and the largest group contains $N_{\ell}=14$ labels. Consequently,
+\begin{equation}
+B_g=\lceil\log_2 15\rceil=4,\qquad
+B_{\ell}=\lceil\log_2 14\rceil=4,\qquad
+B=1+B_g+B_{\ell}=9.
+\end{equation}
+The group pattern \texttt{1111} is reserved. Leaf indices 14 and 15 are unassigned.
+
+Background is $\phi(0)=\texttt{000000000}$. For a foreground class $c$ in group $g(c)$ at zero-based within-group position $\ell(c)$,
+\begin{equation}
+\phi(c)=1\concat\operatorname{bin}_{4}(g(c))\concat\operatorname{bin}_{4}(\ell(c)),
+\end{equation}
+where both fields use unsigned, most-significant-bit-first ordinary 4-bit binary expansion. The codebook contains 118 valid codes including background; all other foreground patterns are unassigned.
+
+The normative machine-readable artifacts are:
+\begin{quote}
+\raggedright\ttfamily\small
+\path{artifacts/hbc_codebook_totalseg117_binary.csv}\\
+\path{artifacts/totalseg117_semantic9_ordinary_codebook.json}
+\end{quote}
+These files, rather than a repository default path, define the reported ordinary-binary method instance. The canonical CSV SHA-256 is
+\begin{center}
+\ttfamily\footnotesize
+24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f
+\end{center}
+The digest is computed over the UTF-8, LF-terminated CSV sorted by \texttt{label\_id}, including the background row, with columns \texttt{label\_id}, \texttt{anatomical\_label}, \texttt{group\_id}, \texttt{leaf\_id}, \texttt{group\_bits}, \texttt{leaf\_bits}, and \texttt{hbc\_code}. Any checkpoint claimed to implement this manuscript must be accompanied by the exact JSON/CSV used to generate its targets; changing only the inference decoder does not change the training-time target identity.
+
+\section{Ordered hierarchy}
+The group ordering and the within-group ordering are fixed before training and form part of the task specification. Reordering preserves injectivity and bit width but can change bit prevalence and Hamming geometry.
+
+\input{tables/ordered_groups.tex}
+\FloatBarrier
+
+\section{Leaf-index binary table}
+\begin{table}[H]
+\centering\small
+\caption{Ordinary 4-bit binary expansion for within-group leaf indices.}
+\label{tab:leaf-binary}
+\begin{tabular}{r c l @\qquad r c l @\qquad r c l @\qquad r c l}
+\toprule
+Leaf & Bits & Status & Leaf & Bits & Status & Leaf & Bits & Status & Leaf & Bits & Status\\
+\midrule
+0 & \texttt{0000} & assigned & 1 & \texttt{0001} & assigned & 2 & \texttt{0010} & assigned & 3 & \texttt{0011} & assigned\\
+4 & \texttt{0100} & assigned & 5 & \texttt{0101} & assigned & 6 & \texttt{0110} & assigned & 7 & \texttt{0111} & assigned\\
+8 & \texttt{1000} & assigned & 9 & \texttt{1001} & assigned & 10 & \texttt{1010} & assigned & 11 & \texttt{1011} & assigned\\
+12 & \texttt{1100} & assigned & 13 & \texttt{1101} & assigned & 14 & \texttt{1110} & unused & 15 & \texttt{1111} & unused\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact branch loss and progressive optimization}
+For branch $q\in\{f,g,\ell\}$, sample $n$, bit $k$, and voxel $v$, let $z^q_{nkv}$ be a logit, $t^q_{nkv}$ the binary target, and $p^q_{nkv}=\sigma(z^q_{nkv})$. The foreground mask is the valid-voxel mask and the group/leaf masks are the foreground mask:
+\begin{equation}
+m^f_{nv}=\ind[y_{nv}\neq-1],\qquad m^g_{nv}=m^{\ell}_{nv}=\ind[y_{nv}>0].
+\end{equation}
+After expansion over bit channels,
+\begin{equation}
+\mathcal{L}^{q}_{\mathrm{BCE}}=
+\frac{\sum_{n,k,v}m^q_{nv}\,\ell_{\mathrm{BCEWithLogits}}(z^q_{nkv},t^q_{nkv})}
+{\max(\sum_{n,k,v}m^q_{nv},10^{-8})}.
+\end{equation}
+Dice is reduced over the spatial axes for each sample and bit,
+\begin{equation}
+D^q_{nk}=\frac{2\sum_v m^q_{nv}p^q_{nkv}t^q_{nkv}+10^{-5}}
+{\sum_v m^q_{nv}p^q_{nkv}+\sum_v m^q_{nv}t^q_{nkv}+10^{-5}},
+\end{equation}
+\begin{equation}
+\mathcal{L}^{q}_{\mathrm{Dice}}=\frac{1}{NK_q}\sum_{n,k}(1-D^q_{nk}),\qquad
+\mathcal{L}^{q}=\mathcal{L}^{q}_{\mathrm{Dice}}+\mathcal{L}^{q}_{\mathrm{BCE}}.
+\end{equation}
+Bits have equal weight and no positive-class weighting is used. For a foreground-free crop, the group/leaf masked BCE is zero and the smoothed masked Dice contributes zero loss.
+
+The probability maps used for conditioning remain in the autograd graph. Trilinear interpolation is used with corner alignment disabled (\texttt{align\_corners=\allowbreak false}). Gate and affine convolutions are followed by affine instance normalization. The gate uses a sigmoid, the two affine fields use tanh, and the residual modulation scale is 0.1.
+
+\begin{table}[H]
+\centering\small
+\caption{Progressive parameter and objective activation. AdamW is rebuilt at each transition, resetting its moments.}
+\label{tab:schedule}
+\begin{tabular}{l c l c}
+\toprule
+Stage & Epochs & Trainable parameters / active objectives & Learning rate\\
+\midrule
+Foreground & 1--10 & Encoder and foreground / foreground & $3\times10^{-4}$\\
+Group & 11--40 & Encoder, foreground, group / foreground+group & $2\times10^{-4}$\\
+Leaf & 41--50 & All / foreground+group+leaf & $1\times10^{-4}$\\
+Joint & 51--1000 & All / foreground+group+leaf & $5\times10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+AdamW weight decay is $3\times10^{-5}$ and the gradient-norm limit is 5.0.
+
+\section{Validation, checkpoint, and semantic reconstruction}
+Training-time validation computes the binary objective and bit-level overlap. It does not decode validation cases into 117 semantic classes and is not used as a semantic Overall-Dice selection procedure. Checkpoints are written every 25 epochs. The declared evaluation protocol uses the prespecified final epoch-1,000 checkpoint, \texttt{checkpoint\_final.pth}, followed by one held-out test evaluation. This wording is valid only if the archived prediction manifest binds every table entry to that checkpoint checksum. The same fixed final-checkpoint convention is applied to the categorical reference. Sliding-window inference uses tile step 0.5, Gaussian weighting, and no mirroring.
+
+Let $\hat b$ be obtained by thresholding each sigmoid output with $p\geq0.5$, as implemented by the table-generating probability-to-bit helper. The separate training-time bit-validation path uses $p>0.5$; because it does not perform semantic decoding or select a semantic checkpoint, the final semantic pipeline is defined by the decoder comparator $p\geq0.5$. If the foreground bit is zero, the label is background. Valid foreground codes are decoded by direct lookup. For an unassigned foreground code,
+\begin{equation}
+\mathcal{A}(\hat b)=
+\begin{cases}
+\{c>0:\operatorname{bin}_{4}(g(c))=\hat b_g\}, & \text{if non-empty},\\
+\{1,\ldots,117\}, & \text{otherwise},
+\end{cases}
+\end{equation}
+\begin{equation}
+\hat c=\min\left(\argmin_{c\in\mathcal{A}(\hat b)}d_H(\hat b,\phi(c))\right).
+\end{equation}
+The outer minimum implements the lower-label-ID tie rule. This rule is precomputed for all 512 patterns. Applying the table voxelwise reconstructs a dense semantic volume with labels $0,\ldots,117$.
+
+Under the declared table-generating HBC pipeline, the decoded volume then undergoes class-wise connected-component filtering with 26-connectivity. For predicted class $c$, let $S_{c1},\ldots,S_{cM_c}$ be the connected components, $L_c=\max_j|S_{cj}|$, and $T_{\rho(c)}(L_c)$ the category-dependent threshold in \cref{tab:cc}. All components with $|S_{cj}|\geq T_{\rho(c)}(L_c)$ are retained. If none reaches the threshold, exactly one deterministic largest component is retained. This filtering is performed after semantic reconstruction, not independently on the nine bit maps. Its enabled state must be recorded as \texttt{decoded\_cc=true} in the archived decode configuration because the public command-line implementation exposes it as an optional switch.
+
+\begin{table}[H]
+\centering\small
+\caption{Connected-component size thresholds applied to reconstructed semantic classes. $L_c$ is the largest-component size for class $c$.}
+\label{tab:cc}
+\begin{tabular}{l l}
+\toprule
+Reporting category & Minimum retained component size (voxels)\\
+\midrule
+Organs & $\left\lfloor\max\{100,\min(3000,0.001L_c)\}\right\rfloor$\\
+Vessels & $\left\lfloor\max\{10,\min(300,0.003L_c)\}\right\rfloor$\\
+Vertebrae & $\left\lfloor\max\{20,\min(500,0.003L_c)\}\right\rfloor$\\
+Ribs & $\left\lfloor\max\{10,\min(200,0.005L_c)\}\right\rfloor$\\
+Muscles & $\left\lfloor\max\{50,\min(1000,0.002L_c)\}\right\rfloor$\\
+Other & $\left\lfloor\max\{10,\min(200,0.005L_c)\}\right\rfloor$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The final semantic NIfTI volume, containing background and 117 foreground labels, is used for Dice evaluation. Thus the declared chain is: final checkpoint $\rightarrow$ nine-logit sliding-window prediction $\rightarrow$ $p\geq0.5$ thresholding $\rightarrow$ ordinary-code lookup/repair $\rightarrow$ background-plus-117-label reconstruction $\rightarrow$ connected-component filtering $\rightarrow$ semantic evaluation. The categorical comparison does not use HBC lookup/repair; consequently, the reported 3.01-point difference is a complete-pipeline observation that includes formulation-specific final processing.
+
+\section{Executable method identity and repository synchronization}
+For each reported run, define
+\begin{equation}
+\Omega=(h_{\mathrm{src}},h_{\mathrm{split}},h_{\mathrm{plan}},h_{\mathrm{code}},h_{\mathrm{ckpt}},\eta_{\mathrm{run}},\eta_{\mathrm{decode}}).
+\end{equation}
+A submission-ready artifact bundle must provide all seven elements. For the manuscript configuration, the declared progressive override is
+\begin{quote}
+\ttfamily\small
+HBC\_PROGRESSIVE\_TRAINING="1"\\
+HBC\_PROGRESSIVE\_SCHEDULE="root:10:3e-4;group:40:2e-4;inner:50:1e-4;joint:1000:5e-5"
+\end{quote}
+and the codebook environment variable must resolve to the ordinary-binary JSON distributed with this supplement. The source repository, README, preprocessing command, trainer, prediction runner, and decoder must use the same ordinary-binary artifact explicitly; a mutable default is insufficient. The archived \texttt{decode\_config.json} must record the nine thresholds, nearest invalid-code strategy with same-group preference, \texttt{decoded\_cc=true}, connectivity 26, and the codebook identity; the bound source commit must identify the implemented $\geq$ comparator. Adding an explicit comparator field to the saved configuration is recommended. The prediction manifest must record the terminal checkpoint checksum and the list/checksums of evaluated NIfTI files.
+
+\begin{table}[H]
+\centering\small
+\caption{Submission-critical artifact binding for the TotalSegmentator-v2 result. Items without an identifier in the supplied materials remain author actions, not inferred values.}
+\label{tab:artifact-binding}
+\begin{tabularx}{\linewidth}{p{0.30\linewidth}X}
+\toprule
+Artifact & Required record\\
+\midrule
+Source & Immutable commit/tag and clean diff; repository defaults synchronized to ordinary binary\\
+Split and plan & Exact files and SHA-256 digests\\
+Codebook & Distributed ordinary-binary JSON/CSV and canonical CSV digest\\
+Training configuration & Complete environment/export record, including the declared progressive override\\
+Checkpoint & Exact filename, epoch, SHA-256, and link to its training log\\
+Decode configuration & Saved \texttt{decode\_config.json}, including thresholds and component-filter state; source commit binds the comparator\\
+Predictions/results & Case manifest, semantic NIfTI checksums, unrounded per-class/per-case results, and evaluator version\\
+Categorical reference & Exact trainer/loss, architecture record, parameter count, checkpoint checksum, prediction manifest, and evaluator binding\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Categorical-reference execution record}
+The categorical U-Mamba result is part of the primary integrated-system comparison, but the supplied material does not contain its exact loss implementation, immutable architecture configuration, parameter count, source/checkpoint checksum, or prediction manifest. These quantities must be archived rather than inferred from a generic nnU-Net or U-Mamba default. In particular, the final paper should state the categorical objective and its reduction, smoothing, ignore-label, empty-target, and deep-supervision behavior; report both models' parameter counts under the executed configurations; and bind the baseline checkpoint and semantic NIfTI outputs to the same evaluator version used for HBC-Net. Until this record is supplied, the comparison is controlled for the explicitly shared protocol variables but is not claimed to be loss-matched or parameter-matched.
+
+\section{AMOS22-CT evidence and missing execution record}
+The author-supplied AMOS22 material contains two aggregate values, 92.13\% mDice and 83.67\% mNSD, identified as one official-server submission. No per-organ scores, uncertainty estimates, or execution artifacts were supplied. The values are therefore reproduced as author-reported aggregates and not used to define or infer the AMOS hierarchy.
+
+\begin{table}[H]
+\centering\small
+\caption{AMOS22-CT reproducibility status in the supplied material. A value marked ``not supplied'' must be completed from the executed experiment before the result is independently reproducible.}
+\label{tab:amos-repro}
+\begin{tabularx}{\linewidth}{p{0.38\linewidth}X}
+\toprule
+Item & Status in supplied material\\
+\midrule
+Dataset/track & AMOS22 CT-only; official split described\\
+Aggregate server result & mDice 92.13\%; mNSD 83.67\%\\
+Ordered group/leaf taxonomy & Not supplied\\
+$N_g$, $N_{\ell}$, bit width, valid-code table & Not supplied\\
+Codebook JSON/CSV and checksum & Not supplied\\
+Preprocessing, spacing, patch, batch & Not supplied\\
+Optimizer, schedule, seed, checkpoint rule & Not supplied\\
+Single model versus ensemble & Not supplied\\
+External data/pretraining and TTA & Not supplied\\
+Official submission identifier/date & Not supplied\\
+Prediction artifacts/per-organ results & Not supplied\\
+\bottomrule
+\end{tabularx}
+\end{table}
+Accordingly, the AMOS22 table in the main paper is non-exhaustive and contextual. No rank, state-of-the-art, transfer, or causal claim is attached to these aggregate values until the missing record is supplied.
+
+\section{Code-space audit}
+The minimum distance of one and the high valid-to-valid transition rate show that the ordinary-binary HBC is not an error-correcting code. The geometry values characterize the representation and are not interpreted as anatomical distances.
+
+\begin{table}[H]
+\centering\small
+\caption{Class-uniform positive-bit occupancy across the 117 valid foreground codewords. These values are codebook occupancy, not voxel prevalence.}
+\label{tab:occupancy}
+\begin{tabular}{lrr}
+\toprule
+Bit & Positive codewords & Rate\\
+\midrule
+F & 117 & 100.00\%\\
+G1 & 53 & 45.30\%\\
+G2 & 47 & 40.17\%\\
+G3 & 58 & 49.57\%\\
+G4 & 54 & 46.15\%\\
+L1 & 18 & 15.38\%\\
+L2 & 42 & 35.90\%\\
+L3 & 51 & 43.59\%\\
+L4 & 57 & 48.72\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Deterministic geometry audit of the ordinary-binary TotalSegmentator-v2 codebook.}
+\label{tab:geometry}
+\begin{tabular}{lr}
+\toprule
+Quantity & Value\\
+\midrule
+Valid foreground codewords & 117\\
+Unassigned foreground patterns & 139\\
+Minimum pairwise Hamming distance & 1\\
+Mean pairwise Hamming distance & 3.7170645\\
+Mean within-group Hamming distance & 1.9235669\\
+Mean between-group Hamming distance & 3.8508314\\
+Single-bit valid-to-valid transition rate, all 9 bits & 62.2982\%\\
+Single-bit valid-to-valid transition rate, group/leaf bits & 70.0855\%\\
+Invalid patterns with an equal-distance repair tie & 48/139 (34.53\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Let $N_{\mathrm{invalid},r=1}$ be the number of voxels whose thresholded foreground bit is one but whose group--leaf pattern is unassigned, $N_{\mathrm{all}}$ the number of evaluated voxels, and $N_{\mathrm{pred},r=1}$ the number of predicted-foreground voxels. The pre-repair rates are
+\begin{equation}
+\operatorname{IFCR}=\frac{N_{\mathrm{invalid},r=1}}{N_{\mathrm{all}}},\qquad
+\operatorname{FICR}=\frac{N_{\mathrm{invalid},r=1}}{N_{\mathrm{pred},r=1}}.
+\end{equation}
+These quantities measure code validity, not semantic correctness.
+
+\begin{table}[H]
+\centering\small
+\caption{Codebook-validity analysis of ablation variants. Values are percentages; lower is better.}
+\label{tab:validity}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Metric & M0 & M1 & M2 & M3 & M4 & M5 & M6 & M7 & M8\\
+\midrule
+IFCR & 0.0094 & 0.0247 & 0.0546 & 0.0175 & 0.0293 & 0.0356 & 0.0437 & 0.0343 & 0.0338\\
+FICR & 0.0595 & 0.1479 & 0.3399 & 0.1100 & 0.1844 & 0.2172 & 0.2705 & 0.2134 & 0.2107\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reproducibility record}
+\begin{longtable}{p{0.29\linewidth}p{0.65\linewidth}}
+\caption{Executed settings to be bound to the archived source, checkpoint, and prediction artifacts.}\label{tab:repro}\\
+\toprule
+Item & Setting\\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+Item & Setting\\
+\midrule
+\endhead
+\bottomrule\endfoot
+Dataset & TotalSegmentator-v2; 1,228 CT volumes; 117 foreground labels\\
+Train/validation/test & 1,082 / 57 / 89; fixed framework fold-0 split and held-out benchmark test partition\\
+Pipeline & nnU-Net-v2 \texttt{3d\_fullres} with U-Mamba encoder\\
+Spacing; patch; batch & $1.5\times1.5\times1.5$ mm; $128\times160\times160$; 2\\
+Physical field of view & $192\times240\times240$ mm\\
+Encoder scales & Six; local $1\times2\times2$ anisotropic stride appended when the generated plan has five stages\\
+Deep supervision / mirroring & Disabled / disabled\\
+Iterations / epochs & 100 training and 10 validation iterations per epoch; 1,000 epochs\\
+Encoding & One foreground bit, four ordinary-binary group bits, four ordinary-binary leaf bits; MSB-first\\
+Loss & Spatial per-sample/per-bit soft Dice ($10^{-5}$ smoothing) + masked BCEWithLogits (denominator clamp $10^{-8}$); equal bit weights\\
+Optimizer & AdamW; weight decay $3\times10^{-5}$; rebuilt at stage boundaries; gradient-norm limit 5.0\\
+Progressive stages & Declared override: epochs 1--10 foreground; 11--40 foreground+group; 41--50 all; 51--1000 joint\\
+Learning rates & Declared override: $3\times10^{-4}$, $2\times10^{-4}$, $1\times10^{-4}$, and $5\times10^{-5}$\\
+Checkpoint cadence / evaluation checkpoint & Every 25 epochs / \texttt{checkpoint\_final.pth} after epoch 1,000\\
+Spatial inference & Tile step 0.5, Gaussian aggregation, no mirroring\\
+HBC semantic decision & $p\geq0.5$, valid lookup, group-prioritized constrained Hamming repair, dense background-plus-117-label reconstruction; declared \texttt{decoded\_cc=true} with 26-connectivity\\
+Codebook CSV SHA-256 & \makecell[l]{\ttfamily\footnotesize 24e36426c215e5102652a1347abba52ed\\\ttfamily\footnotesize 68e2ec3493647c8aa99ca6906c2a42f}\\
+Artifact binding & Source/split/plan/codebook/checkpoint checksums, complete training environment, saved decode configuration, case manifest, semantic predictions, and unrounded results must be archived together.\\
+\end{longtable}
+
+\FloatBarrier
+\section{Complete ordinary-binary HBC mapping}
+\input{tables/codebook_binary_table.tex}
+
+\end{document}

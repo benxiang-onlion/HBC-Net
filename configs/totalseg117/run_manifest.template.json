@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "totalseg117_hbc_semantic9_ordinary_binary",
+  "created_utc": "AUTHOR_REQUIRED",
+  "source": {
+    "commit": "AUTHOR_REQUIRED",
+    "clean_worktree": true,
+    "remote": "AUTHOR_REQUIRED"
+  },
+  "artifacts": [
+    {"role": "split", "path": "artifacts/splits/fold0.json", "sha256": "AUTHOR_REQUIRED", "bytes": 0},
+    {"role": "plan", "path": "artifacts/plans/nnUNetPlans.json", "sha256": "AUTHOR_REQUIRED", "bytes": 0},
+    {"role": "ordinary_binary_codebook", "path": "artifacts/codebooks/hbc_codebook_totalseg117_binary.csv", "sha256": "24e36426c215e5102652a1347abba52ed68e2ec3493647c8aa99ca6906c2a42f", "bytes": 0},
+    {"role": "training_config", "path": "configs/totalseg117/train.yaml", "sha256": "AUTHOR_REQUIRED", "bytes": 0},
+    {"role": "decode_config", "path": "configs/totalseg117/decode.yaml", "sha256": "AUTHOR_REQUIRED", "bytes": 0}
+  ],
+  "training_configuration": {
+    "HBC_PROGRESSIVE_TRAINING": "1",
+    "HBC_PROGRESSIVE_SCHEDULE": "root:10:3e-4;group:40:2e-4;inner:50:1e-4;joint:1000:5e-5"
+  },
+  "decoding_configuration": {
+    "comparator": "ge",
+    "thresholds": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
+    "invalid_strategy": "group_prioritized_constrained_hamming",
+    "decoded_cc": true,
+    "connectivity": 26
+  },
+  "checkpoint": {
+    "role": "checkpoint",
+    "path": "artifacts/checkpoints/checkpoint_final.pth",
+    "sha256": "AUTHOR_REQUIRED",
+    "bytes": 0,
+    "epoch": 1000
+  },
+  "predictions": [],
+  "evaluator": {
+    "config": "configs/totalseg117/evaluator.yaml",
+    "source_commit": "AUTHOR_REQUIRED"
+  },
+  "notes": [
+    "Replace every AUTHOR_REQUIRED value with an artifact-derived value before a reproducibility release."
+  ]
+}
