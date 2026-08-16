@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ##
 nnUNetv2_convert_MSD_dataset -i /code/hbcnet/data/raw/Task03_Liver -np 8
 
@@ -148,3 +149,7 @@ python /code/hbcnet/codes/scripts/run_hbc_sem9_full_test_pipeline.py \
 
   ##
 
+=======
+# HBC-Net
+Official implementation and reproducibility package for HBC-Net: Hierarchy-Conditioned Binary Output Learning for Large-Label 3D Medical Image Segmentation.
+>>>>>>> origin/main
